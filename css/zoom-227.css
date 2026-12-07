@@ -7,3 +7,15 @@ body:has(.fullscreen-card){overflow:hidden!important}
 .card.fullscreen-card .table-wrap,.card.fullscreen-card .table-scroll,.card.fullscreen-card .table-responsive{min-height:0!important;max-height:calc(100dvh - 115px)!important;overflow:auto!important;flex:1 1 auto!important}
 .card.fullscreen-card table{width:100%!important;max-width:100%!important}
 @media(max-height:520px){.card.fullscreen-card .chart{height:calc(100dvh - 95px)!important;max-height:calc(100dvh - 95px)!important}}
+
+/* 2.2.8: menor altura, titulo visivel e todos os graficos na mesma area. */
+.card.fullscreen-card{inset:6px!important;width:calc(100% - 12px)!important;max-width:calc(100% - 12px)!important;height:calc(100dvh - 12px)!important;max-height:calc(100dvh - 12px)!important;padding:10px!important;gap:6px!important}
+.card.fullscreen-card>.card-head{min-height:34px!important;flex-shrink:0!important;position:relative!important;z-index:1!important}
+.card.fullscreen-card>.chart{height:auto!important;max-height:none!important;flex:1 1 0!important;min-height:0!important;overflow:hidden!important}
+.card.fullscreen-card>.chart-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:8px!important;flex:1 1 0!important;min-height:0!important;max-height:100%!important;overflow:hidden!important}
+.card.fullscreen-card>.chart-grid>.chart{height:100%!important;max-height:100%!important;min-height:0!important;min-width:0!important;overflow:hidden!important}
+.card.fullscreen-card>.chart-grid canvas{max-height:100%!important;max-width:100%!important}
+.card.fullscreen-card>.compare-filters{flex:0 0 auto!important;max-height:56px!important;overflow:auto!important}
+.card.fullscreen-card>.table-wrap{flex:1 1 0!important;min-height:0!important;max-height:none!important;overflow:auto!important}
+.card.fullscreen-card>.table-wrap table{width:100%!important}
+@media(max-width:640px){.card.fullscreen-card>.chart-grid{grid-template-columns:1fr!important;grid-template-rows:repeat(4,minmax(0,1fr))!important;gap:4px!important}}

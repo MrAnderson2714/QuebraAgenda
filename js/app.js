@@ -45,10 +45,11 @@ if(d.type==='ZOOM_STATE'){
  const frame=frames[page];if(!frame)return;
  if(d.active){
   zooming.add(page);
-  const header=document.querySelector('header.top');
-  const top=(header?.getBoundingClientRect().height||76)+8;
-  window.scrollTo({top:window.scrollY+frame.getBoundingClientRect().top-top,behavior:'instant'});
-  frame.style.height=Math.max(360,window.innerHeight-top-32)+'px';
+  // Preserva cabeçalho e abas: nunca rolar automaticamente até o iframe.
+  window.scrollTo({top:0,behavior:'instant'});
+  const top=Math.max(0,frame.getBoundingClientRect().top);
+  const reservedFooter=38;
+  frame.style.height=Math.max(260,window.innerHeight-top-reservedFooter-12)+'px';
   frame.classList.add('zoom-frame');
  }else{
   zooming.delete(page);frame.classList.remove('zoom-frame');

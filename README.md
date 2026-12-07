@@ -207,3 +207,10 @@ Rodape centralizado na index; selecao de linhas do Analitico sincronizada com os
 - Redimensionamento Chart.js após mudança de estado; tabelas ampliadas usam rolagem interna.
 - Estilos de zoom isolados em `css/zoom-227.css`; nenhuma fórmula ou regra de indicador alterada.
 - Homologação visual no navegador publicado pendente.
+
+## Versão 2.2.8 RC1 (07/12/2026)
+- Zoom mais baixo: altura calculada a partir da posição real do iframe, preservando cabeçalho, abas e rodapé.
+- Removida a rolagem automática que ocultava os títulos ao ampliar.
+- Gráficos agrupados do Antiquebra: layout compacto 2x2, incluindo os quatro gráficos; responsivo em telas estreitas.
+- Mesmo dimensionamento aplicado aos módulos Quebra e Conversão, com tabelas de rolagem interna.
+- Fórmulas e indicadores não modificados. Testes automatizados aprovados; validação visual no navegador publicado pendente.
