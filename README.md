@@ -226,3 +226,10 @@ Rodape centralizado na index; selecao de linhas do Analitico sincronizada com os
 - KPIs Antiquebra: removido S-1; M-1 calculado como diferença em pontos percentuais entre o mês corrente do recorte e o mês calendário anterior, utilizando dados de origem para o mês anterior. Sem dados comparáveis, exibe traço.
 - Analítico: coluna % Aderente recebe cores condicionais conforme meta de aderência já existente, sem mudar a fórmula.
 - Escopo restrito a Antiquebra; demais módulos e fórmulas preservados. Testes automatizados executados, homologação visual pendente.
+
+## Versão 2.2.11 RC1 (07/12/2026)
+- Antiquebra: uniformização das legendas `% Cadastro` e `Não Cadastrada` em KPI, gráficos, analítico e detalhamento.
+- KPIs: retirada de S-1 somente no Antiquebra; M-1 em p.p. compara o mês corrente filtrado com o mês calendário anterior, preservando seleções dimensionais e consultando a base original para o mês anterior. Sem histórico, exibe indisponível.
+- Analítico: coluna `% Cadastro` com formatação condicional verde/vermelho segundo a meta existente (95%).
+- Corrigido o processamento duplicado do detalhamento dos KPIs introduzido na 2.2.10.
+- Testes automatizados executados; homologação visual pendente.
