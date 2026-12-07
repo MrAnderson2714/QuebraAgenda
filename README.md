@@ -214,3 +214,9 @@ Rodape centralizado na index; selecao de linhas do Analitico sincronizada com os
 - Gráficos agrupados do Antiquebra: layout compacto 2x2, incluindo os quatro gráficos; responsivo em telas estreitas.
 - Mesmo dimensionamento aplicado aos módulos Quebra e Conversão, com tabelas de rolagem interna.
 - Fórmulas e indicadores não modificados. Testes automatizados aprovados; validação visual no navegador publicado pendente.
+
+## Versão 2.2.9 RC1 (07/12/2026)
+- Altura do iframe em zoom reduzida a 80% do cálculo da versão 2.2.8 RC1, aplicada igualmente a Quebra, Antiquebra e Conversão.
+- Antiquebra: grade real 2x2 de `Visão Gerencial` ajustada para acomodar os quatro gráficos (`a1`, `a2`, `a3`, `a4`), inclusive elementos `.chart.sm` com altura antes fixa.
+- Preservados cabeçalhos, rodapé, indicadores e regras de negócio.
+- Testes automatizados executados; homologação visual no navegador ainda necessária.

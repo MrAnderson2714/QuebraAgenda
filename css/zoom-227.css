@@ -19,3 +19,9 @@ body:has(.fullscreen-card){overflow:hidden!important}
 .card.fullscreen-card>.table-wrap{flex:1 1 0!important;min-height:0!important;max-height:none!important;overflow:auto!important}
 .card.fullscreen-card>.table-wrap table{width:100%!important}
 @media(max-width:640px){.card.fullscreen-card>.chart-grid{grid-template-columns:1fr!important;grid-template-rows:repeat(4,minmax(0,1fr))!important;gap:4px!important}}
+
+/* 2.2.9: 80% da altura do zoom anterior, com grade real 2x2 do Antiquebra. */
+.card.fullscreen-card{height:calc(100dvh - 12px)!important;max-height:calc(100dvh - 12px)!important}
+.card.fullscreen-card>.chart-grid{height:auto!important;min-height:0!important;flex:1 1 0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;align-content:stretch!important;overflow:hidden!important}
+.card.fullscreen-card>.chart-grid>.chart,.card.fullscreen-card>.chart-grid>.chart.sm{box-sizing:border-box!important;min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;max-height:100%!important;overflow:hidden!important;position:relative!important}
+.card.fullscreen-card>.chart-grid>.chart canvas,.card.fullscreen-card>.chart-grid>.chart.sm canvas{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important}

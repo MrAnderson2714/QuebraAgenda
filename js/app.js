@@ -49,7 +49,7 @@ if(d.type==='ZOOM_STATE'){
   window.scrollTo({top:0,behavior:'instant'});
   const top=Math.max(0,frame.getBoundingClientRect().top);
   const reservedFooter=38;
-  frame.style.height=Math.max(260,window.innerHeight-top-reservedFooter-12)+'px';
+  frame.style.height=Math.max(208,Math.floor(Math.max(260,window.innerHeight-top-reservedFooter-12)*0.8))+'px';
   frame.classList.add('zoom-frame');
  }else{
   zooming.delete(page);frame.classList.remove('zoom-frame');
