@@ -1,0 +1,22 @@
+# CHANGELOG
+
+## Modularização inicial (2026-12-07)
+- Separação da interface em index e quatro páginas iframe.
+- Comunicação de filtros e tema entre a página principal e os módulos.
+- Preservação das bases e cálculos legados, sem alteração intencional das fórmulas.
+- Limitações: os módulos ainda carregam a lógica original completa; exportação PNG/HTML da página principal não foi portada.
+
+## Revisão da infraestrutura modular (2026-12-07)
+- Corrigido o limite original do filtro de datas, preservando o período completo ao limpar.
+- Adicionado ajuste automático da altura dos iframes.
+- Restabelecido encaminhamento dos comandos de exportação aos módulos.
+- Mantida a leitura das bases na raiz.
+- Testes de integração visual em navegador permanecem pendentes.
+
+## 2.1.0-rc.1 (2026-12-07) - Estrutura profissional (homologação)
+- Extração de CSS e JavaScript de index e módulos para arquivos externos.
+- Runtime legado compartilhado por todas as guias, sem cópias no HTML.
+- Dependências Chart.js e DataLabels locais; CDNs restantes preservadas.
+- Worker opcional para JSON.parse com fallback.
+- Testes estáticos, testes de Worker e documentação de arquitetura.
+- Pendente: regressão funcional em navegador e otimização de carregamento duplicado.

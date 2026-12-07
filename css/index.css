@@ -1,0 +1,12 @@
+
+/* Ajuste exclusivo da altura das linhas da tabela comparativa */
+#heatmapHost .heatmap{border-spacing:2px}
+#heatmapHost .heatmap th,#heatmapHost .heatmap td{padding:4px 6px!important;line-height:1.05!important;height:26px!important}
+
+
+/* Correcoes pontuais: heatmap ocupa integralmente a aba */
+.compare-area.full-width,#heatmapHost,.heatmap-wrap{width:100%!important;max-width:none!important}
+#heatmapHost .heatmap{width:100%!important;min-width:100%!important;table-layout:auto}
+.compare-area{grid-column:1/-1!important}
+
+#moduleFrame{width:100%;min-height:calc(100vh - 180px);border:0;display:block;background:transparent}main.content{min-width:0!important}#filters select[multiple]{width:100%;min-height:65px}#sidebarLineBusinessStatic{display:none}.footer{padding:10px}

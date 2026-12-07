@@ -123,3 +123,29 @@ A abertura direta pelo protocolo `file://` pode bloquear a leitura dos arquivos 
 ## Segurança
 
 As bases podem conter informações operacionais e identificadores internos. Utilize repositório privado ou GitHub Enterprise, controle as permissões e revise os dados antes de qualquer publicação externa.
+
+
+## Arquitetura modular (migração)
+- `index.html`: cabeçalho, navegação, filtros globais e rodapé.
+- `pages/quebra.html`, `pages/antiquebra.html`, `pages/conversao.html`, `pages/glossario.html`: telas carregadas por iframe.
+- `ibge.json.gz`, `quebra.json.gz`, `nd.json.gz`, `metas.json`: arquivos de dados preservados na raiz.
+- A comunicação entre index e iframes usa `postMessage`, validando origem e janela remetente.
+- Para compatibilidade com o código legado, cada iframe mantém a lógica original e elementos não visíveis das demais guias. Isso implica carregamento repetido dos JSON ao alternar as guias; otimização futura poderá separar o runtime em arquivos JS compartilhados.
+- Publicar todos os arquivos juntos no GitHub Pages; não abrir via `file://`.
+
+### Revisão de infraestrutura
+A altura do iframe acompanha o conteúdo. Os botões de exportação delegam à página ativa; a exportação HTML gerada por módulo é legada e não substitui o ZIP modular. O filtro de datas mantém os limites originais ao limpar.
+
+
+## Estrutura profissional de arquivos
+- `css/`: estilos globais, index e overrides dos módulos.
+- `js/app.js`: estado e interface da index.
+- `js/dashboard-runtime.js`: lógica de indicadores legada compartilhada.
+- `js/iframe-bridge.js`: protocolo de comunicação com iframes.
+- `js/workers/json-parser.worker.js`: parser JSON fora da thread principal com fallback.
+- `js/vendor/`: Chart.js e plugin DataLabels locais.
+- `pages/css/`: CSS de cada guia.
+- `tests/`: validações automatizadas.
+- `docs/architecture.md`: responsabilidades e dívida técnica.
+
+Executar testes com `python tests/validate_structure.py` e `node tests/worker.test.js`. Para visualizar, usar um servidor HTTP ou GitHub Pages, não `file://`.
