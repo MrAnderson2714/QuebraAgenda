@@ -194,3 +194,9 @@ Rodape centralizado na index; selecao de linhas do Analitico sincronizada com os
 - Quebra: oito perguntas e respostas analíticas adicionais para orientar investigações.
 - Fórmulas, limites e dados operacionais preservados.
 - Testes de sintaxe e regressão automatizados; homologação visual em navegador pendente.
+
+## Versão 2.2.6 RC1 (07/12/2026)
+- Corrigido o componente visual Ano/Mês: meses anteriores permanecem habilitados inclusive quando a lista de facetas é atualizada.
+- Corrigido o alinhamento do checkbox à esquerda do texto por meio de `span.multi-option-text`, tipografia simples e estilos finais carregados após `fixes-220.css`.
+- Rodapé único da index fixado discretamente na parte inferior da área principal, respeitando a lateral de 270px. Texto: Dashboard gerencial • Novos Domicílios Claro • Dados processados localmente no navegador.
+- Sem alterações nas fórmulas e nos indicadores. Testes automatizados executados; validação visual no navegador ainda pendente.
