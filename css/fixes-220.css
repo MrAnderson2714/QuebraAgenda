@@ -1,0 +1,16 @@
+/* Explicit opaque header, stable footer, preloaded iframes and accessible contrast. */
+body{--header-bg:#DDE1E5;--header-fg:#111111}
+body.dark{--header-bg:#252C35;--header-fg:#FFFFFF}
+header.top{position:sticky!important;top:0!important;z-index:10000!important;background:var(--header-bg)!important;color:var(--header-fg)!important;background-image:none!important;isolation:isolate}
+header.top *,header.top h1,header.top small{color:var(--header-fg)!important}
+header.top button{background:transparent!important;border:1px solid rgba(70,70,70,.25)!important;color:var(--header-fg)!important}
+.layout{position:relative;z-index:1}.content{min-width:0}
+.dashboard-iframe{display:none;width:100%;min-height:650px;border:0;background:transparent}
+.dashboard-iframe.active{display:block}
+.footer{position:relative;z-index:2;display:block!important;background:var(--card)!important;color:var(--text)!important;padding:12px 20px!important;border-top:1px solid var(--border)}
+.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+#activeCrossfilters{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:10px;margin-left:6px}
+.cross-chip{font:500 10px 'Segoe UI',Arial,sans-serif;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);cursor:pointer}
+#dismissStatus{position:relative!important;top:auto!important;right:auto!important;float:right;margin-top:-42px;z-index:5}
+
+.native-filter-hidden{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}.checkbox-filter{border:1px solid var(--border);border-radius:6px;padding:6px;background:var(--card)}.checkbox-filter>input{width:100%;padding:5px;background:var(--card);color:var(--text);border:1px solid var(--border)}.checkbox-options{max-height:150px;overflow:auto}.checkbox-options label{display:flex;align-items:center;gap:5px;font-size:11px;padding:3px 2px;color:var(--text);cursor:pointer}.checkbox-options input{accent-color:#DA291C}.filter-help{cursor:help}

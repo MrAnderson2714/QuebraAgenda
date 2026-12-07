@@ -1,0 +1,5 @@
+(function(){function colors(){const dark=document.body.classList.contains('dark');return {backgroundColor:dark?'rgba(0,0,0,0.80)':'rgba(255,255,255,0.80)',titleColor:dark?'#FFFFFF':'#000000',bodyColor:dark?'#FFFFFF':'#000000',footerColor:dark?'#FFFFFF':'#000000',borderColor:dark?'rgba(255,255,255,.35)':'rgba(0,0,0,.18)',borderWidth:1};}
+const plugin={id:'dashboardTooltipTheme',beforeUpdate(chart){const tooltip=chart.options?.plugins?.tooltip;if(tooltip)Object.assign(tooltip,colors());}};
+if(window.Chart)Chart.register(plugin);
+window.addEventListener('message',e=>{if(e.source!==window.parent||e.origin!==location.origin||e.data?.type!=='FILTER_CHANGED')return;setTimeout(()=>{for(const chart of Object.values(state.charts||{})){if(chart&&chart.options?.plugins?.tooltip){Object.assign(chart.options.plugins.tooltip,colors());chart.update('none');}}},0);});
+})();

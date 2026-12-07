@@ -152,3 +152,6 @@ Executar testes com `python tests/validate_structure.py` e `node tests/worker.te
 
 ## Versão 2.2.0
 Arquivos de cálculo: `shared/calculations/*.js`; cache por abertura em `js/data-manager.js`; crossfilter em `js/crossfilter.js`; tema em `css/enterprise.css`. Testar via `npm test`. Esta versão é candidata a homologação: não publicar em produção sem testes E2E e comparação de KPIs.
+
+### Correções 2.2.0-fix1
+Todos os iframes são montados na abertura e alternados por CSS. O cache permanece na memória até F5. Os filtros cruzados por clique nas tabelas acumulam dimensões por módulo e aparecem como chips na navegação. Checkboxes cumulativos substituem a interação Ctrl+clique.

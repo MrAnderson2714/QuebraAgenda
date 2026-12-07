@@ -26,3 +26,12 @@
 - CSS corporativo, versão no cabeçalho, remoção da marca textual, busca nos filtros, fechamento do status.
 - Testes de cálculos, cache, fórmulas e estrutura.
 - Pendências: comparação visual, regressão integral de KPIs e interações em navegador, analítico P&R avançado e tooltip Chart.js por tema.
+
+## 2.2.0-fix1 (2026-12-07)
+- Cabeçalho opaco e contrastante, rodapé exclusivo da index.
+- Quatro iframes criados na abertura e mantidos na página; sem reload ao navegar.
+- Multiseleção cumulativa com checkboxes e pesquisa.
+- Crossfilter acumulativo por dimensão, chips na navegação e remoção individual.
+- Tema de tooltip Chart.js por plugin; cores condicionais legadas preservadas.
+- Recarregamento de bases apenas via F5; cache em memória mantido.
+- Testes de navegador ainda necessários.
