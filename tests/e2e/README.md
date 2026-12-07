@@ -1,0 +1,1 @@
+Browser E2E requires an installed browser runner. Manual checklist: four tabs, date/month filters, crossfilter PI, clear chip, cache network once, dark theme, export, responsive layout, KPI parity. Not executed.

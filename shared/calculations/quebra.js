@@ -1,0 +1,2 @@
+// Formula original preservada integralmente.
+function aggQ(r){const rt=sum(r,'RT'),qb=sum(r,'QB'),d1=sum(r,'D1'),reg=sum(r,'AQ_REG'),trat=sum(r,'AT_TRAT'),rev=sum(r,'AQ_REV'),ntrat=sum(r,'AQ_NTRAT'),adeRows=r.filter(x=>(+x.AQ_ADE||0)>0),ade=sum(adeRows,'AQ_ADE'),regAde=sum(adeRows,'AQ_REG');return{rt,qb,d1,reg,trat,rev,ntrat,ade,regAde,iq:div(qb,rt),iad:div(d1,rt),it:div(trat,reg),ir:div(rev,reg),ia:div(regAde,ade)}}

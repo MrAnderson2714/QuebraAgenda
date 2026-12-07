@@ -1,0 +1,1 @@
+{"name":"report-quebra-agenda","version":"2.2.0","private":true,"scripts":{"test":"node tests/unit/calculations.test.js && node tests/integration/cache.test.js && node tests/regression/formulas.test.js && node tests/worker.test.js && python tests/validate_structure.py","check":"node --check js/app.js && node --check js/dashboard-runtime.js && node --check js/crossfilter.js"}}

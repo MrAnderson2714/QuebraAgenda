@@ -20,3 +20,9 @@
 - Worker opcional para JSON.parse com fallback.
 - Testes estáticos, testes de Worker e documentação de arquitetura.
 - Pendente: regressão funcional em navegador e otimização de carregamento duplicado.
+
+## 2.2.0 (2026-12-07) - Homologação pendente
+- Arquivos independentes de agregações, cache único de payloads no index, crossfilter local por tabela.
+- CSS corporativo, versão no cabeçalho, remoção da marca textual, busca nos filtros, fechamento do status.
+- Testes de cálculos, cache, fórmulas e estrutura.
+- Pendências: comparação visual, regressão integral de KPIs e interações em navegador, analítico P&R avançado e tooltip Chart.js por tema.

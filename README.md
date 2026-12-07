@@ -149,3 +149,6 @@ A altura do iframe acompanha o conteúdo. Os botões de exportação delegam à 
 - `docs/architecture.md`: responsabilidades e dívida técnica.
 
 Executar testes com `python tests/validate_structure.py` e `node tests/worker.test.js`. Para visualizar, usar um servidor HTTP ou GitHub Pages, não `file://`.
+
+## Versão 2.2.0
+Arquivos de cálculo: `shared/calculations/*.js`; cache por abertura em `js/data-manager.js`; crossfilter em `js/crossfilter.js`; tema em `css/enterprise.css`. Testar via `npm test`. Esta versão é candidata a homologação: não publicar em produção sem testes E2E e comparação de KPIs.

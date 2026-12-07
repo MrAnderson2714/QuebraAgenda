@@ -1,3 +1,4 @@
+// Application shell.
 
 'use strict';
 const frame=document.getElementById('moduleFrame');
@@ -62,8 +63,12 @@ document.getElementById('clear').onclick=()=>{
  document.getElementById('fStart').value=bounds.start;document.getElementById('fEnd').value=bounds.end;document.getElementById('rStart').value=0;document.getElementById('rEnd').value=100;document.getElementById('rangeLabel').textContent=bounds.start+' a '+bounds.end;send();
 };
 document.getElementById('theme').onclick=()=>{dark=!dark;document.body.classList.toggle('dark',dark);send()};
-document.getElementById('reload').onclick=()=>send({reload:true});
+document.getElementById('reload').onclick=()=>{DataManager.clear();send({reload:true});};
 document.getElementById('closeStatus').onclick=()=>document.getElementById('loadStatus').style.display='none';
 document.getElementById('png').onclick=()=>send({action:'png'});
 document.getElementById('save').onclick=()=>send({action:'save'});
 selectPage('quebra');
+
+window.addEventListener('message',async event=>{if(event.origin!==location.origin||event.source!==frame.contentWindow)return;const d=event.data;if(d?.type!=='DATA_REQUEST')return;try{const buffer=await DataManager.get(d.name,d.path);event.source.postMessage({type:'DATA_RESPONSE',id:d.id,buffer},event.origin);}catch(error){event.source.postMessage({type:'DATA_RESPONSE',id:d.id,error:String(error.message||error)},event.origin);}});
+
+document.getElementById("dismissStatus").onclick=()=>{document.getElementById("loadStatus").style.display="none";document.getElementById("dismissStatus").style.display="none";};
