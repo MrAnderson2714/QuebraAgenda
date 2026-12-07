@@ -1,0 +1,16 @@
+Validacao dos ajustes - 2026-12-07
+PASS: node --check js/app.js
+PASS: node --check js/crossfilter.js
+PASS: tests/validate_structure.py
+PASS: tests/unit/calculations.test.js
+PASS: tests/integration/boot-contract.test.js
+PASS: tests/integration/cache.test.js
+PASS: tests/regression/formulas.test.js
+PASS: tests/worker.test.js
+PENDENTE: validacao visual do rodape e do tooltip no navegador.
+PENDENTE: fluxo de selecao de Analitico para filtros globais e vice-versa com bases reais.
+PENDENTE: conferir dependencia PI -> Teresina/Parnaiba e tempo de carregamento em navegador.
+
+Versão 2.2.4 RC1: Inspeção estrutural do rodapé, iframe e ajuda de tabelas aprovada.
+Playwright instalado, Chromium ausente; tentativa de instalação falhou (HTTP 403 sandbox).
+STATUS: VALIDACAO VISUAL COMPLETA NAO EXECUTADA.

@@ -64,3 +64,22 @@
 - Corrigido identificador antigo 2.2.0 no cabeçalho de index.html.
 - Corrigido package.json para 2.2.3-rc.1.
 - Documentação sincronizada, sem alteração funcional.
+
+## [2.2.3 RC1 - ajustes em homologacao] - 2026-12-07
+- Rodape movido para dentro da area principal da index, abaixo dos iframes.
+- Clique no Analitico passa a atualizar os filtros laterais e a propagacao global.
+- Chips exibem as selecoes laterais, com remocao individual.
+- Limpar preserva Ano/Mes.
+- Paleta de indicadores Analitico: #CCEBD9, #FFE29A e #EF8B82; ajuda Clique para filtrar.
+- Pendente: homologacao visual e de filtros com bases reais no navegador.
+
+## Versão 2.2.4 RC1 (07/12/2026)
+
+- Rodapé único na área principal da `index.html`, após os iframes.
+- Filtros laterais e clique nas linhas do Analítico compartilham o estado da index; seleções aparecem em chips removíveis no cabeçalho e são propagadas aos módulos.
+- Facetas dependentes permanecem implementadas no protocolo `FACET_REQUEST`/`FACET_RESPONSE`.
+- Botão Limpar preserva Ano/Mês; cores do Analítico: `#CCEBD9`, `#FFE29A`, `#EF8B82`.
+- Dica `Clique para filtrar` no cabeçalho das três tabelas.
+- Identificação da versão sincronizada entre cabeçalho, `package.json`, README e CHANGELOG.
+
+**Validação:** testes automatizados e inspeção estrutural aprovados. **Homologação visual real não realizada**: navegador indisponível no ambiente e download do Chromium bloqueado. Aferição de desempenho e testes end-to-end permanecem pendentes. Não publicar como versão homologada sem essas verificações.

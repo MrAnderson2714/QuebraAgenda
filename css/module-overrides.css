@@ -8,3 +8,8 @@
 .compare-area.full-width,#heatmapHost,.heatmap-wrap{width:100%!important;max-width:none!important}
 #heatmapHost .heatmap{width:100%!important;min-width:100%!important;table-layout:auto}
 .compare-area{grid-column:1/-1!important}
+
+/* Paleta operacional original nas tabelas Analitico. */
+#tableQ .pill.good,#tableA .pill.good,#tableC .pill.good{background:#CCEBD9!important;color:#000!important}
+#tableQ .pill.warn,#tableA .pill.warn,#tableC .pill.warn,#tableQ .pill.mid,#tableA .pill.mid,#tableC .pill.mid{background:#FFE29A!important;color:#000!important}
+#tableQ .pill.bad,#tableA .pill.bad,#tableC .pill.bad{background:#EF8B82!important;color:#000!important}

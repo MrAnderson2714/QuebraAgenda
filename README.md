@@ -170,3 +170,17 @@ A guia Quebra recebe prioridade; Antiquebra, Conversão e Glossário iniciam em 
 - Versão do pacote npm: **2.2.3-rc.1**.
 - README e CHANGELOG sincronizados com a entrega.
 - O identificador anterior 2.2.0 no cabeçalho e package.json foi corrigido, sem mudanças nas fórmulas.
+
+## Ajustes em homologacao (2.2.3 RC1)
+Rodape centralizado na index; selecao de linhas do Analitico sincronizada com os filtros globais e modulos; Limpar preserva Ano/Mes; paleta operacional do Analitico restaurada.
+
+## Versão 2.2.4 RC1 (07/12/2026)
+
+- Rodapé único na área principal da `index.html`, após os iframes.
+- Filtros laterais e clique nas linhas do Analítico compartilham o estado da index; seleções aparecem em chips removíveis no cabeçalho e são propagadas aos módulos.
+- Facetas dependentes permanecem implementadas no protocolo `FACET_REQUEST`/`FACET_RESPONSE`.
+- Botão Limpar preserva Ano/Mês; cores do Analítico: `#CCEBD9`, `#FFE29A`, `#EF8B82`.
+- Dica `Clique para filtrar` no cabeçalho das três tabelas.
+- Identificação da versão sincronizada entre cabeçalho, `package.json`, README e CHANGELOG.
+
+**Validação:** testes automatizados e inspeção estrutural aprovados. **Homologação visual real não realizada**: navegador indisponível no ambiente e download do Chromium bloqueado. Aferição de desempenho e testes end-to-end permanecem pendentes. Não publicar como versão homologada sem essas verificações.
