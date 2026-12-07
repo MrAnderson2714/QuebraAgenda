@@ -1,0 +1,9 @@
+/* 2.2.7: zoom limitado a area visivel do iframe. */
+body:has(.fullscreen-card){overflow:hidden!important}
+.card.fullscreen-card{position:fixed!important;inset:8px!important;z-index:9999!important;box-sizing:border-box!important;width:calc(100% - 16px)!important;height:calc(100dvh - 16px)!important;max-width:calc(100% - 16px)!important;max-height:calc(100dvh - 16px)!important;margin:0!important;padding:12px!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;font-size:inherit!important}
+.card.fullscreen-card>.card-head{flex:0 0 auto!important}
+.card.fullscreen-card .chart{height:calc(100dvh - 125px)!important;max-height:calc(100dvh - 125px)!important;min-height:0!important;flex:1 1 auto!important;overflow:hidden!important;position:relative!important}
+.card.fullscreen-card .chart canvas,.card.fullscreen-card canvas{max-width:100%!important;max-height:100%!important}
+.card.fullscreen-card .table-wrap,.card.fullscreen-card .table-scroll,.card.fullscreen-card .table-responsive{min-height:0!important;max-height:calc(100dvh - 115px)!important;overflow:auto!important;flex:1 1 auto!important}
+.card.fullscreen-card table{width:100%!important;max-width:100%!important}
+@media(max-height:520px){.card.fullscreen-card .chart{height:calc(100dvh - 95px)!important;max-height:calc(100dvh - 95px)!important}}

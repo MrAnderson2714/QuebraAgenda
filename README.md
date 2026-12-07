@@ -200,3 +200,10 @@ Rodape centralizado na index; selecao de linhas do Analitico sincronizada com os
 - Corrigido o alinhamento do checkbox à esquerda do texto por meio de `span.multi-option-text`, tipografia simples e estilos finais carregados após `fixes-220.css`.
 - Rodapé único da index fixado discretamente na parte inferior da área principal, respeitando a lateral de 270px. Texto: Dashboard gerencial • Novos Domicílios Claro • Dados processados localmente no navegador.
 - Sem alterações nas fórmulas e nos indicadores. Testes automatizados executados; validação visual no navegador ainda pendente.
+
+## Versão 2.2.7 RC1 (07/12/2026)
+- Zoom dos gráficos e tabelas de Quebra, Antiquebra e Conversão limitado à área visível do iframe, sem extravasamento vertical/horizontal.
+- A index suspende o redimensionamento automático do iframe durante zoom e restaura a altura original ao fechar.
+- Redimensionamento Chart.js após mudança de estado; tabelas ampliadas usam rolagem interna.
+- Estilos de zoom isolados em `css/zoom-227.css`; nenhuma fórmula ou regra de indicador alterada.
+- Homologação visual no navegador publicado pendente.

@@ -1,6 +1,6 @@
 "use strict";
 const pages=['quebra','antiquebra','conversao','glossario'];const frames=Object.fromEntries(pages.map(p=>[p,document.getElementById('frame-'+p)]));
-let active='quebra',dark=false,initialized=false;const ready=new Set();const heights={};const filters={};let bounds={start:'',end:''};
+let active='quebra',dark=false,initialized=false;const ready=new Set();const heights={};const zooming=new Set();const filters={};let bounds={start:'',end:''};
 const $=id=>document.getElementById(id);
 function snapshot(){const selects={};document.querySelectorAll('aside select[multiple]').forEach(s=>selects[s.id]=[...s.selectedOptions].map(o=>o.value));return {type:'FILTER_CHANGED',selects,dates:{start:$('fStart').value,end:$('fEnd').value},theme:dark};}
 function broadcast(extra={}){renderCrossfilter();for(const p of ready)frames[p].contentWindow.postMessage({...snapshot(),...extra},location.origin);if(initialized)requestFacets();}
@@ -40,7 +40,22 @@ function applyHierarchyFilter(d){
 window.addEventListener('message',async event=>{if(event.origin!==location.origin)return;const page=pages.find(p=>frames[p].contentWindow===event.source);if(!page)return;const d=event.data;if(!d||typeof d.type!=='string')return;
 if(d.type==='DATA_REQUEST'){try{const buffer=await DataManager.get(d.name,d.path);event.source.postMessage({type:'DATA_RESPONSE',id:d.id,buffer},event.origin);}catch(e){event.source.postMessage({type:'DATA_RESPONSE',id:d.id,error:String(e.message||e)},event.origin);}return;}
 if(d.type==='MODULE_READY'){ready.add(page);progress();if(page==='quebra')startBackgroundFrames();if(!initialized && d.selects?.some(x=>x.id==='fMonth'&&x.options?.length))initFilters(d);if(page===active)$('loadStatusText').textContent=d.status||'Dados carregados';event.source.postMessage(snapshot(),event.origin);return;}
-if(d.type==='MODULE_HEIGHT'){heights[page]=Math.max(600,Math.min(30000,Number(d.height)||600));frames[page].style.height=heights[page]+'px';return;}
+if(d.type==='MODULE_HEIGHT'){if(zooming.has(page))return;heights[page]=Math.max(600,Math.min(30000,Number(d.height)||600));frames[page].style.height=heights[page]+'px';return;}
+if(d.type==='ZOOM_STATE'){
+ const frame=frames[page];if(!frame)return;
+ if(d.active){
+  zooming.add(page);
+  const header=document.querySelector('header.top');
+  const top=(header?.getBoundingClientRect().height||76)+8;
+  window.scrollTo({top:window.scrollY+frame.getBoundingClientRect().top-top,behavior:'instant'});
+  frame.style.height=Math.max(360,window.innerHeight-top-32)+'px';
+  frame.classList.add('zoom-frame');
+ }else{
+  zooming.delete(page);frame.classList.remove('zoom-frame');
+  frame.style.height=(heights[page]||720)+'px';
+ }
+ return;
+}
 if(d.type==='MODULE_ERROR'){if(page===active)$('loadStatusText').textContent='Falha no módulo '+page+': '+(d.error||'erro desconhecido');return;}
 if(d.type==='MODULE_STATUS'&&page===active){$('loadStatusText').textContent=d.status||'';return;}
 if(d.type==='FACET_RESPONSE'){if(page!==active)return;for(const [id,values] of Object.entries(d.available||{})){const sel=$(id);if(!sel)continue;if(id==='fMonth'){[...sel.options].forEach(o=>{o.disabled=false;o.dataset.available='1';});sel.dispatchEvent(new Event('facets-updated'));continue;}const allowed=new Set(values.map(String));for(const option of sel.options){option.disabled=!allowed.has(String(option.value))&&!option.selected;option.dataset.available=option.disabled?'0':'1';}sel.dispatchEvent(new Event('facets-updated'));}return;}

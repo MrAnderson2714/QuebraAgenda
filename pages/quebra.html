@@ -11,7 +11,7 @@
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <link href="../css/dashboard.css" rel="stylesheet"/>
 <link href="../css/module-overrides.css" rel="stylesheet"/>
-<link href="./css/quebra.css" rel="stylesheet"/><link href="../css/enterprise.css" rel="stylesheet"/></head>
+<link href="./css/quebra.css" rel="stylesheet"/><link href="../css/enterprise.css" rel="stylesheet"/><link href="../css/zoom-227.css" rel="stylesheet"/></head>
 <body data-page="quebra">
 <header class="top"><div class="logo">claro</div><div class="title"><h1>Dashboard Novos Domicílios Claro</h1><small>Quebra • Antiquebra • Conversão | Atualização automática pelas bases JSON/GZIP</small></div><div class="actions"><button class="btn alt" id="reload">↻ Recarregar</button><button class="btn alt" id="theme">☀ Modo</button><button class="btn" id="png">▣ PNG</button><button class="btn" id="save">⇩ HTML</button></div></header>
 <div class="layout" id="dashboard"><aside><div class="filter-head"><b>Filtros globais</b><button class="zoom" id="clear">Limpar</button></div><div id="filterStatus"></div><div class="filter"><label>Ano/Mês <span title="Competência YYYYMM">ⓘ</span></label><select id="fMonth" multiple=""></select></div><div class="filter range-bar"><label>Intervalo disponível <span>ⓘ</span></label><div class="dual-range"><div class="range-fill" id="dateRangeFill"></div><input id="rStart" max="0" min="0" type="range"/><input id="rEnd" max="0" min="0" type="range"/></div><small id="rangeLabel"></small></div><div class="filter"><label>Datas</label><div class="range-row"><input id="fStart" type="date"/><input id="fEnd" type="date"/></div></div><div id="filters"></div><div class="filter" id="sidebarLineBusinessStatic">
