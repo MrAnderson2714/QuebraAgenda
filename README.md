@@ -161,3 +161,12 @@ A descompactação GZIP usa API nativa do navegador quando disponível, com fall
 
 ## 2.2.2-rc.1
 Filtros globais em dropdown com pesquisa e checkboxes cumulativos. As opções são recalculadas com os dados reais do iframe ativo. Barra de carregamento representa os módulos prontos (0/25/50/75/100%), não bytes baixados. Cabeçalho Claro #AF272F e cores condicionais restauradas.
+
+## Desempenho 2.2.3-rc.1
+A guia Quebra recebe prioridade; Antiquebra, Conversão e Glossário iniciam em segundo plano, permanecendo montadas após carregar. Cada módulo processa apenas a base operacional necessária e renderiza somente sua guia. A barra de progresso foi colocada dentro de `#loadStatus`. Os dados continuam compartilhados via DataManager.
+
+### Identificação de versão (auditoria 2.2.3 RC1)
+- Versão exibida no cabeçalho: **2.2.3 RC1**.
+- Versão do pacote npm: **2.2.3-rc.1**.
+- README e CHANGELOG sincronizados com a entrega.
+- O identificador anterior 2.2.0 no cabeçalho e package.json foi corrigido, sem mudanças nas fórmulas.

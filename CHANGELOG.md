@@ -50,3 +50,17 @@
 - Cores de heatmap originais #CCEBD9, #FFE29A, #EF8B82.
 - Rodapé mantido exclusivamente no index; iframe persistente.
 - Pendente: teste E2E real e medição de desempenho em navegador.
+
+## 2.2.3-rc.1 (2026-12-07)
+- Removido processamento de bases não usadas por módulo e renderização das guias ocultas.
+- Prioridade de inicialização de Quebra, com demais iframes carregados em segundo plano uma vez.
+- Barra de progresso dentro do status principal.
+- Filtros dropdown com rótulo Todos, fechamento ao clicar fora ou abrir outro.
+- Removido download HTML da index; rodapé exclusivo da index.
+- Mantidas cores condicionais #CCEBD9, #FFE29A, #EF8B82.
+- Tempo de 15 segundos ainda requer medição real em GitHub Pages.
+
+### Auditoria de consistência da 2.2.3 RC1
+- Corrigido identificador antigo 2.2.0 no cabeçalho de index.html.
+- Corrigido package.json para 2.2.3-rc.1.
+- Documentação sincronizada, sem alteração funcional.
