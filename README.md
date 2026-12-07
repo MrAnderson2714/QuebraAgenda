@@ -220,3 +220,9 @@ Rodape centralizado na index; selecao de linhas do Analitico sincronizada com os
 - Antiquebra: grade real 2x2 de `Visão Gerencial` ajustada para acomodar os quatro gráficos (`a1`, `a2`, `a3`, `a4`), inclusive elementos `.chart.sm` com altura antes fixa.
 - Preservados cabeçalhos, rodapé, indicadores e regras de negócio.
 - Testes automatizados executados; homologação visual no navegador ainda necessária.
+
+## Versão 2.2.10 RC1 (07/12/2026)
+- Antiquebra: rótulo Aderência alterado para % Cadastro; Não Tratada para Não Cadastrada nas saídas do módulo.
+- KPIs Antiquebra: removido S-1; M-1 calculado como diferença em pontos percentuais entre o mês corrente do recorte e o mês calendário anterior, utilizando dados de origem para o mês anterior. Sem dados comparáveis, exibe traço.
+- Analítico: coluna % Aderente recebe cores condicionais conforme meta de aderência já existente, sem mudar a fórmula.
+- Escopo restrito a Antiquebra; demais módulos e fórmulas preservados. Testes automatizados executados, homologação visual pendente.
