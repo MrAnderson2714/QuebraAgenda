@@ -155,3 +155,6 @@ Arquivos de cálculo: `shared/calculations/*.js`; cache por abertura em `js/data
 
 ### Correções 2.2.0-fix1
 Todos os iframes são montados na abertura e alternados por CSS. O cache permanece na memória até F5. Os filtros cruzados por clique nas tabelas acumulam dimensões por módulo e aparecem como chips na navegação. Checkboxes cumulativos substituem a interação Ctrl+clique.
+
+## Correção 2.2.1-rc.1
+A descompactação GZIP usa API nativa do navegador quando disponível, com fallback Pako. A index mostra falhas de carregamento; os quatro iframes permanecem montados e alternam sem modificar `src`. Publicar o pacote inteiro no GitHub Pages e atualizar com F5.

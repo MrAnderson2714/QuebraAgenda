@@ -35,3 +35,10 @@
 - Tema de tooltip Chart.js por plugin; cores condicionais legadas preservadas.
 - Recarregamento de bases apenas via F5; cache em memória mantido.
 - Testes de navegador ainda necessários.
+
+## 2.2.1-rc.1 (2026-12-07)
+- Corrigido carregamento GZIP sem dependência obrigatória de CDN, usando DecompressionStream com fallback Pako.
+- Adicionado diagnóstico explícito de falha dos módulos e validação de arquivo vazio.
+- Corrigida inicialização dos filtros para aguardar opções reais e reforçada visibilidade do iframe ativo.
+- Teste automatizado de contrato de inicialização.
+- Homologação E2E no navegador permanece necessária.

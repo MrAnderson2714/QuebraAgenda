@@ -25,11 +25,11 @@ window.addEventListener('message',e=>{
  if(page==='conversao')renderC();
  window.parent.postMessage({type:'MODULE_STATUS',page,status:$('loadStatus').textContent},target);
 });
-window.addEventListener('message',e=>{if(e.source!==window.parent||e.origin!==location.origin||e.data?.type!=='MODULE_RESIZE')return;setTimeout(()=>Object.values(state.charts).forEach(c=>c?.resize?.()),100);});
 window.addEventListener('load',()=>{
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===page));
 });
 const observer=new ResizeObserver(()=>window.parent.postMessage({type:'MODULE_HEIGHT',page,height:document.documentElement.scrollHeight},target));observer.observe(document.body);
+window.addEventListener('error',e=>{window.parent.postMessage({type:'MODULE_ERROR',page,error:e.message},target);});
 load();
 })();

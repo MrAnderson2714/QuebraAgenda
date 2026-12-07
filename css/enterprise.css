@@ -4,9 +4,9 @@ body{font-family:"Segoe UI",Arial,sans-serif!important;background:var(--bg);colo
 body.dark{--bg:#15191F;--card:#202630;--text:#FFFFFF;--border:#49515B;color:#FFFFFF}
 *,*:before,*:after{background-image:none!important;text-shadow:none!important}
 .btn,.actions button{font-size:12px!important;padding:6px 9px!important;font-weight:500!important}
-
+.pill.good,.pill.bad,.kpi.good,.kpi.bad{color:#000!important}
 body.dark .card,body.dark .kpi,body.dark th,body.dark td,body.dark label{color:#FFFFFF}
-
+body.dark .pill.good,body.dark .pill.bad{color:#000!important}
 [role="tooltip"],.tooltip,.chartjs-tooltip{background:rgba(255,255,255,.80)!important;color:#000!important}
 body.dark [role="tooltip"],body.dark .tooltip,body.dark .chartjs-tooltip{background:rgba(0,0,0,.80)!important;color:#FFF!important}
 #dismissStatus{position:absolute;right:18px;top:80px;border:0;background:transparent;color:var(--text);font-size:20px;cursor:pointer;z-index:5}
