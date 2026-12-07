@@ -29,6 +29,14 @@ window.addEventListener('load',()=>{
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.page===page));
 });
+
+window.addEventListener('message',e=>{if(e.source!==window.parent||e.origin!==target||e.data?.type!=='FACET_REQUEST')return;
+const d=e.data;const data=(page==='conversao'?state.n:state.q)||[];if(!data.length)return;
+const ids=['fMonth',...filters.map(([k])=>'f_'+k)];const available={};const selected=d.selects||{};
+for(const id of ids){const key=id==='fMonth'?'ANOMES':id.slice(2);const vals=new Set();for(const row of data){let ok=true;for(const [other,choices] of Object.entries(selected)){if(other===id||!choices?.length)continue;if(other==='lineBusinessSide'){if(page==='conversao'&&!choices.includes(String(row.NM_LINHA_NEGOCIO||''))){ok=false;break;}continue;}const col=other==='fMonth'?'ANOMES':other.startsWith('f_')?other.slice(2):null;if(col&&!choices.includes(String(row[col]??''))){ok=false;break;}}if(!ok)continue;const dt=page==='conversao'?row.DT:row.DT_AGENDA;if(d.dates?.start&&dt<d.dates.start)continue;if(d.dates?.end&&dt>d.dates.end)continue;vals.add(String(row[key]??''));}available[id]=[...vals];}
+window.parent.postMessage({type:'FACET_RESPONSE',page,available},target);
+});
+
 const observer=new ResizeObserver(()=>window.parent.postMessage({type:'MODULE_HEIGHT',page,height:document.documentElement.scrollHeight},target));observer.observe(document.body);
 window.addEventListener('error',e=>{window.parent.postMessage({type:'MODULE_ERROR',page,error:e.message},target);});
 load();

@@ -245,7 +245,7 @@ function renderPareto(){
 
 function renderQChart(){const g=group(state.fq,'DT_AGENDA',state.gran.q,aggQ),labels=g.map(x=>x[0]),q=g.map(x=>x[1].iq),ad=g.map(x=>x[1].iad);chart('chartQ',{data:{labels,datasets:[{type:'bar',order:3,label:'% Quebra',data:q,backgroundColor:q.map(v=>v<=metas.qb?'#159957':'#d7352a'),borderRadius:5,datalabels:{display:true,anchor:'end',align:'end',formatter:pct,color:'#67727e'}},{type:'line',order:1,label:'ADE Checklist',data:ad,borderColor:'#0097A9',borderWidth:3,pointBackgroundColor:ad.map(v=>v>=metas.ade?'#159957':'#d7352a'),pointRadius:4,tension:.25,datalabels:{display:true,align:'top',formatter:pct,color:'#0097A9',font:{weight:'700'}}},{type:'line',order:2,label:'Meta Quebra',data:labels.map(()=>metas.qb),borderColor:'#F5842B',borderDash:[5,5],pointRadius:0,datalabels:{display:false}}]},options:{...baseOpts,scales:{...baseOpts.scales,y:{...baseOpts.scales.y,ticks:{callback:pct},suggestedMax:Math.max(.3,...q,...ad)*1.15}}},plugins:[ChartDataLabels]})}
 
-function heatScale(v,max){if(!max)return'#eef2f3';const r=v/max;if(r<=.33)return'#ccebd9';if(r<=.66)return'#ffe29a';return'#ef8b82'}
+function heatScale(v,max){if(!max)return'#eef2f3';const r=v/max;if(r<=.33)return'#CCEBD9';if(r<=.66)return'#FFE29A';return'#EF8B82'}
 function renderComparisons(){
  const card=document.querySelector('.compare-area'),key=$('cmpHier')?.value||state.hierQ,rows=Array.isArray(state.fq)?state.fq:[],top=+($('cmpTop')?.value||10);if(!card)return;
  const groups=grouped(rows,key,aggQ).filter(x=>x.a.rt).sort((a,b)=>b.a.qb-a.a.qb).slice(0,top);

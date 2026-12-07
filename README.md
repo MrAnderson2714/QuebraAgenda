@@ -158,3 +158,6 @@ Todos os iframes são montados na abertura e alternados por CSS. O cache permane
 
 ## Correção 2.2.1-rc.1
 A descompactação GZIP usa API nativa do navegador quando disponível, com fallback Pako. A index mostra falhas de carregamento; os quatro iframes permanecem montados e alternam sem modificar `src`. Publicar o pacote inteiro no GitHub Pages e atualizar com F5.
+
+## 2.2.2-rc.1
+Filtros globais em dropdown com pesquisa e checkboxes cumulativos. As opções são recalculadas com os dados reais do iframe ativo. Barra de carregamento representa os módulos prontos (0/25/50/75/100%), não bytes baixados. Cabeçalho Claro #AF272F e cores condicionais restauradas.

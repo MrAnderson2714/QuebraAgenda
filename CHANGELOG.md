@@ -42,3 +42,11 @@
 - Corrigida inicialização dos filtros para aguardar opções reais e reforçada visibilidade do iframe ativo.
 - Teste automatizado de contrato de inicialização.
 - Homologação E2E no navegador permanece necessária.
+
+## 2.2.2-rc.1 (2026-12-07)
+- Cabeçalho opaco #AF272F em modo claro.
+- Dropdown de múltipla seleção com pesquisa e opções dependentes das seleções anteriores.
+- Barra de progresso de módulos carregados.
+- Cores de heatmap originais #CCEBD9, #FFE29A, #EF8B82.
+- Rodapé mantido exclusivamente no index; iframe persistente.
+- Pendente: teste E2E real e medição de desempenho em navegador.

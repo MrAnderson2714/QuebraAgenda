@@ -16,3 +16,18 @@ header.top button{background:transparent!important;border:1px solid rgba(70,70,7
 .native-filter-hidden{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}.checkbox-filter{border:1px solid var(--border);border-radius:6px;padding:6px;background:var(--card)}.checkbox-filter>input{width:100%;padding:5px;background:var(--card);color:var(--text);border:1px solid var(--border)}.checkbox-options{max-height:150px;overflow:auto}.checkbox-options label{display:flex;align-items:center;gap:5px;font-size:11px;padding:3px 2px;color:var(--text);cursor:pointer}.checkbox-options input{accent-color:#DA291C}.filter-help{cursor:help}
 
 header.top{background-color:#DDE1E5!important;color:#111!important;opacity:1!important}body.dark header.top{background-color:#252C35!important;color:#FFF!important}.dashboard-iframe.active{display:block!important;visibility:visible!important;opacity:1!important;min-height:720px!important}.dashboard-iframe:not(.active){display:none!important}.footer{display:block!important;clear:both}body:not(.dark) .top *{color:#111!important}
+
+/* 2.2.2: solid Claro header and load progress */
+body:not(.dark) header.top,body:not(.dark) .top{background:#AF272F!important;background-color:#AF272F!important;color:#FFFFFF!important;opacity:1!important;isolation:isolate}
+body:not(.dark) header.top *,body:not(.dark) header.top h1,body:not(.dark) header.top small{color:#FFFFFF!important}
+body:not(.dark) header.top button{color:#FFFFFF!important;border-color:rgba(255,255,255,.5)!important}
+body.dark header.top{background:#252C35!important;color:#FFFFFF!important}
+#loadProgress{height:5px;background:#D9DEE5;border-radius:4px;overflow:hidden;margin:0 0 8px;position:relative;z-index:5}
+#loadProgressFill{height:100%;width:0;background:#AF272F;transition:width .25s ease}
+.footer{display:block!important;position:relative!important;clear:both!important;background:var(--card)!important;color:var(--text)!important}
+/* Restore original heatmap colors */
+.heatmap .good,.heatmap .low{background:#CCEBD9!important;color:#000!important}
+.heatmap .warn,.heatmap .mid{background:#FFE29A!important;color:#000!important}
+.heatmap .bad,.heatmap .high{background:#EF8B82!important;color:#000!important}
+
+.multi-dropdown{position:relative;width:100%;margin:4px 0}.multi-toggle{width:100%;text-align:left;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font:500 11px 'Segoe UI',Arial,sans-serif;cursor:pointer}.multi-panel{position:relative;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:6px;z-index:4}.multi-panel[hidden]{display:none}.multi-panel>input{width:100%;box-sizing:border-box;padding:7px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text)}.multi-list-check{max-height:190px;overflow:auto}.multi-list-check label{display:flex;align-items:center;gap:6px;padding:4px 2px;font-size:11px;color:var(--text);cursor:pointer}.multi-list-check label.unavailable{opacity:.38}.multi-list-check input{accent-color:#AF272F}
