@@ -83,3 +83,13 @@
 - Identificação da versão sincronizada entre cabeçalho, `package.json`, README e CHANGELOG.
 
 **Validação:** testes automatizados e inspeção estrutural aprovados. **Homologação visual real não realizada**: navegador indisponível no ambiente e download do Chromium bloqueado. Aferição de desempenho e testes end-to-end permanecem pendentes. Não publicar como versão homologada sem essas verificações.
+
+## Versão 2.2.5 RC1 (07/12/2026)
+- Ano/Mês: opções históricas não são desabilitadas pelas facetas dependentes.
+- Filtros: tipografia uniforme, opções e caixas alinhadas à esquerda, botão Limpar preservando Ano/Mês.
+- Chips de filtros alinhados à direita do cabeçalho; rodapé compacto e único na index.
+- Zoom dos cartões de gráficos limitado à janela visível.
+- Analítico: seleção enviada à index sem acionar a janela de detalhamento anterior.
+- Quebra: oito perguntas e respostas analíticas adicionais para orientar investigações.
+- Fórmulas, limites e dados operacionais preservados.
+- Testes de sintaxe e regressão automatizados; homologação visual em navegador pendente.

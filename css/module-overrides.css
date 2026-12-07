@@ -13,3 +13,8 @@
 #tableQ .pill.good,#tableA .pill.good,#tableC .pill.good{background:#CCEBD9!important;color:#000!important}
 #tableQ .pill.warn,#tableA .pill.warn,#tableC .pill.warn,#tableQ .pill.mid,#tableA .pill.mid,#tableC .pill.mid{background:#FFE29A!important;color:#000!important}
 #tableQ .pill.bad,#tableA .pill.bad,#tableC .pill.bad{background:#EF8B82!important;color:#000!important}
+
+/* Zoom do grafico limitado a area visivel, sem extrapolar o viewport. */
+.card.fullscreen-card{position:fixed!important;inset:8px!important;z-index:999!important;width:calc(100vw - 16px)!important;height:calc(100dvh - 16px)!important;max-width:calc(100vw - 16px)!important;max-height:calc(100dvh - 16px)!important;margin:0!important;overflow:auto!important;display:flex!important;flex-direction:column!important}
+.card.fullscreen-card canvas{max-width:100%!important;max-height:calc(100dvh - 125px)!important;object-fit:contain}
+.card.fullscreen-card .chart-wrap,.card.fullscreen-card .chart-container{flex:1 1 auto!important;min-height:0!important;max-height:calc(100dvh - 105px)!important;overflow:hidden!important}

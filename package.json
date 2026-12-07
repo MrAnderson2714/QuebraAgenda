@@ -1,6 +1,6 @@
 {
   "name": "report-quebra-agenda",
-  "version": "2.2.4-rc.1",
+  "version": "2.2.5-rc.1",
   "private": true,
   "scripts": {
     "test": "node tests/unit/calculations.test.js && node tests/integration/cache.test.js && node tests/regression/formulas.test.js && node tests/worker.test.js && python tests/validate_structure.py",

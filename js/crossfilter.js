@@ -9,11 +9,11 @@
   const key=state[page==='quebra'?'hierQ':page==='antiquebra'?'hierA':'hierC'];
   for(const tr of el.querySelectorAll('tbody tr')){
    tr.style.cursor='pointer';tr.title='Clique para filtrar';
-   tr.onclick=function(event){
+   tr.addEventListener('click',function(event){event.stopImmediatePropagation();
     if(event.target.closest('button,a,input,select'))return;
     const value=tr.cells[0]?.textContent.trim();
     if(value)window.parent.postMessage({type:'HIERARCHY_FILTER',page,key,value},location.origin);
-   };
+   },true);
   }
  };
 })();

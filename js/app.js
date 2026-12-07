@@ -43,11 +43,11 @@ if(d.type==='MODULE_READY'){ready.add(page);progress();if(page==='quebra')startB
 if(d.type==='MODULE_HEIGHT'){heights[page]=Math.max(600,Math.min(30000,Number(d.height)||600));frames[page].style.height=heights[page]+'px';return;}
 if(d.type==='MODULE_ERROR'){if(page===active)$('loadStatusText').textContent='Falha no módulo '+page+': '+(d.error||'erro desconhecido');return;}
 if(d.type==='MODULE_STATUS'&&page===active){$('loadStatusText').textContent=d.status||'';return;}
-if(d.type==='FACET_RESPONSE'){if(page!==active)return;for(const [id,values] of Object.entries(d.available||{})){const sel=$(id);if(!sel)continue;const allowed=new Set(values.map(String));for(const option of sel.options){option.disabled=!allowed.has(String(option.value))&&!option.selected;option.dataset.available=option.disabled?'0':'1';}sel.dispatchEvent(new Event('facets-updated'));}return;}
+if(d.type==='FACET_RESPONSE'){if(page!==active)return;for(const [id,values] of Object.entries(d.available||{})){const sel=$(id);if(!sel)continue;if(id==='fMonth'){[...sel.options].forEach(o=>{o.disabled=false;o.dataset.available='1';});sel.dispatchEvent(new Event('facets-updated'));continue;}const allowed=new Set(values.map(String));for(const option of sel.options){option.disabled=!allowed.has(String(option.value))&&!option.selected;option.dataset.available=option.disabled?'0':'1';}sel.dispatchEvent(new Event('facets-updated'));}return;}
 if(d.type==='HIERARCHY_FILTER'){applyHierarchyFilter(d);return;}
 });
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>show(t.dataset.page));
-$('clear').onclick=()=>{document.querySelectorAll('aside select[multiple]').forEach(s=>{if(s.id!=='fMonth'){[...s.options].forEach(o=>o.selected=false);s.dispatchEvent(new Event('facets-updated'));}});$('fStart').value=bounds.start;$('fEnd').value=bounds.end;$('rStart').value=0;$('rEnd').value=100;broadcast();};
+$('clear').onclick=()=>{document.querySelectorAll('aside select[multiple]').forEach(s=>{if(s.id!=='fMonth'){[...s.options].forEach(o=>o.selected=false);s.dispatchEvent(new Event('change',{bubbles:true}));}});$('fStart').value=bounds.start;$('fEnd').value=bounds.end;$('rStart').value=0;$('rEnd').value=100;broadcast();};
 $('theme').onclick=()=>{dark=!dark;document.body.classList.toggle('dark',dark);broadcast();};
 $('reload').onclick=()=>location.reload();
 $('png').onclick=()=>frames[active].contentWindow.postMessage({...snapshot(),action:'png'},location.origin);
