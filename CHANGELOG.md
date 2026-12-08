@@ -140,3 +140,11 @@
 - Não há números simulados nem mudanças em fórmulas, filtros, gráficos ou demais módulos.
 - Novo arquivo `js/qa-quebra.js`; versão sincronizada no cabeçalho e package.json.
 - Testes automatizados executados; conferência visual no navegador pendente.
+
+## 2.2.14 RC1 (08/12/2026) - P&R operacional dinâmico
+- Removidas as oito perguntas estáticas de Quebra.
+- Adicionado painel de indicadores com resumo, maiores/menores taxas por cidade e canal, motivos e evolução mensal.
+- Os valores usam state.fq e aggQ existentes e acompanham os filtros; grupos com baixa exposição são excluídos das comparações de taxa.
+- Sem classificação individual de profissionais e sem alteração de fórmulas operacionais.
+- Script anterior qa-quebra.js substituído por qa-operacional.js.
+- Testes automatizados executados; validação visual no navegador pendente.
