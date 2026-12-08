@@ -234,3 +234,10 @@ Rodape centralizado na index; selecao de linhas do Analitico sincronizada com os
 - KPI Antiquebra: removido S-1; M-1 calculado em pontos percentuais contra o mês calendário anterior a partir da base original. Sem mês anterior, mostra indisponível.
 - Coluna `% Cadastro` mantém pill verde/vermelho conforme meta de 95% já implementada.
 - Nenhuma fórmula dos demais módulos modificada. Testes automatizados e sintaxe executados; validação visual no navegador pendente.
+
+## 2.2.13 RC1 (08/12/2026) - P&R dinâmico de Quebra
+- As oito perguntas de `pages/quebra.html` agora apresentam respostas objetivas calculadas sobre os registros filtrados, com cidades, causas, evolução mensal, equipes, rotas e conferência de indicadores.
+- As respostas são atualizadas após a renderização da guia Quebra; sem dados, exibem aviso explícito.
+- Não há números simulados nem mudanças em fórmulas, filtros, gráficos ou demais módulos.
+- Novo arquivo `js/qa-quebra.js`; versão sincronizada no cabeçalho e package.json.
+- Testes automatizados executados; conferência visual no navegador pendente.
