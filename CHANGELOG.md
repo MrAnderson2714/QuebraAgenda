@@ -148,3 +148,9 @@
 - Sem classificação individual de profissionais e sem alteração de fórmulas operacionais.
 - Script anterior qa-quebra.js substituído por qa-operacional.js.
 - Testes automatizados executados; validação visual no navegador pendente.
+
+## 2.2.15 RC1 (08/12/2026) - Comparativo mensal de Quebra
+- Evolução mensal do P&R e M-1 dos KPIs % Quebra e ADE Checklist utilizam sempre o maior Ano/Mês selecionado contra seu mês calendário imediatamente anterior, mesmo se esse mês anterior não estiver selecionado.
+- A comparação consulta a base histórica original, preservando filtros dimensionais e ignorando o filtro temporal para ambos os meses; resultados expressos em p.p.
+- Se faltar um dos meses no recorte, exibe indisponível. Nenhuma fórmula original foi modificada.
+- Testes automatizados executados; homologação visual pendente.
