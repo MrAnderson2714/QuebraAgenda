@@ -126,9 +126,10 @@
 - Analítico: coluna % Aderente recebe cores condicionais conforme meta de aderência já existente, sem mudar a fórmula.
 - Escopo restrito a Antiquebra; demais módulos e fórmulas preservados. Testes automatizados executados, homologação visual pendente.
 
-## Versão 2.2.11 RC1 (07/12/2026)
-- Antiquebra: uniformização das legendas `% Cadastro` e `Não Cadastrada` em KPI, gráficos, analítico e detalhamento.
-- KPIs: retirada de S-1 somente no Antiquebra; M-1 em p.p. compara o mês corrente filtrado com o mês calendário anterior, preservando seleções dimensionais e consultando a base original para o mês anterior. Sem histórico, exibe indisponível.
-- Analítico: coluna `% Cadastro` com formatação condicional verde/vermelho segundo a meta existente (95%).
-- Corrigido o processamento duplicado do detalhamento dos KPIs introduzido na 2.2.10.
-- Testes automatizados executados; homologação visual pendente.
+## 2.2.12 RC1 (08/12/2026) - recuperação de inicialização e Antiquebra
+- Base recuperada do pacote 2.2.10 RC1 anexado, sem reaproveitar o script quebrado da 2.2.11.
+- Removida a execução duplicada de formatação de KPI no renderizador legado.
+- Antiquebra: `% Cadastro` e `Não Cadastrada` em KPI, gráfico, analítico e detalhamento.
+- KPI Antiquebra: removido S-1; M-1 calculado em pontos percentuais contra o mês calendário anterior a partir da base original. Sem mês anterior, mostra indisponível.
+- Coluna `% Cadastro` mantém pill verde/vermelho conforme meta de 95% já implementada.
+- Nenhuma fórmula dos demais módulos modificada. Testes automatizados e sintaxe executados; validação visual no navegador pendente.

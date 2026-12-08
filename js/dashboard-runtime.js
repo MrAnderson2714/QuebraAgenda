@@ -81,26 +81,35 @@ function setupRanges(){
 function makeMultiSelectors(){document.querySelectorAll('select[multiple]').forEach(sel=>{if(sel.dataset.enhanced)return;sel.dataset.enhanced='1';sel.classList.add('native-multi');const box=document.createElement('div');box.className='multi-box';box.innerHTML='<button type="button" class="multi-button">Todos</button><div class="multi-menu"><input placeholder="Pesquisar..."><div class="multi-actions"><button data-a="all">Selecionar todos</button><button data-a="clear">Limpar seleção</button></div><div class="multi-list"></div></div>';sel.after(box);const btn=box.querySelector('.multi-button'),menu=box.querySelector('.multi-menu'),search=box.querySelector('input'),list=box.querySelector('.multi-list');const draw=()=>{const q=search.value.toLowerCase();list.innerHTML=[...sel.options].filter(o=>o.text.toLowerCase().includes(q)).map(o=>`<label><input type="checkbox" value="${esc(o.value)}" ${o.selected?'checked':''}>${esc(o.text)}</label>`).join('');list.querySelectorAll('input').forEach(c=>c.onchange=()=>{[...sel.options].find(o=>o.value===c.value).selected=c.checked;summary();apply()})};const summary=()=>{const a=selected(sel);btn.textContent=!a.length?'Todos':a.length===1?a[0]:`${a.length} selecionados`};btn.onclick=e=>{e.stopPropagation();document.querySelectorAll('.multi-menu.open').forEach(x=>x!==menu&&x.classList.remove('open'));menu.classList.toggle('open');draw()};search.oninput=draw;box.querySelector('[data-a=all]').onclick=()=>{[...sel.options].forEach(o=>o.selected=true);summary();draw();apply()};box.querySelector('[data-a=clear]').onclick=()=>{[...sel.options].forEach(o=>o.selected=false);summary();draw();apply()};summary()});document.addEventListener('click',e=>{if(!e.target.closest('.multi-box'))document.querySelectorAll('.multi-menu.open').forEach(x=>x.classList.remove('open'))})}
 const _renderQ=renderQ;renderQ=function(){const a=aggQ(state.fq),recovery=Math.max(0,Math.ceil(a.qb-metas.qb*a.rt));$('kpiQ').innerHTML=kpiCard('Atualização',latestDate(),null,0,false,`${num(state.fq.length)} linhas filtradas`)+kpiCard('Rota',num(a.rt),null,0,false,'Volume total de rotas')+kpiCard('Quebra',num(a.qb),null,0,false,'Quantidade de agendas classificadas como quebra')+detailedKpi('% Quebra',pct(a.iq),a.iq,metas.qb,true,state.fq,'DT_AGENDA',aggQ,'iq',`<b>Recuperação:</b> ${num(recovery)}`)+detailedKpi('ADE Checklist',pct(a.iad),a.iad,metas.ade,false,state.fq,'DT_AGENDA',aggQ,'iad',`<b>Para meta:</b> ${num(Math.max(0,Math.ceil(metas.ade*a.rt-a.d1)))}`);renderQChart();renderTableQ();renderPareto();renderInsightsQ(a)}
 function antiMonthDelta(metric){
- const current=state.fq.filter(r=>r.DT_AGENDA);
+ const current=state.fq.filter(r=>/^\d{4}-\d{2}/.test(String(r.DT_AGENDA||'')));
  if(!current.length)return null;
- const ym=current.map(r=>String(r.DT_AGENDA).slice(0,7)).sort().at(-1);
- const [year,month]=ym.split('-').map(Number);
- const previousDate=new Date(year,month-2,1);
+ const month=current.map(r=>String(r.DT_AGENDA).slice(0,7)).sort().at(-1);
+ const [year,number]=month.split('-').map(Number);
+ const previousDate=new Date(year,number-2,1);
  const previous=previousDate.getFullYear()+'-'+String(previousDate.getMonth()+1).padStart(2,'0');
- const selectedDimensions=filters.map(([key])=>[key,[...($(\`f_${key}\`)?.selectedOptions||[])].map(o=>String(o.value))]).filter(([,values])=>values.length);
- const previousRows=state.q.filter(r=>String(r.DT_AGENDA||'').startsWith(previous)&&selectedDimensions.every(([key,values])=>values.includes(String(r[key]??''))));
- const currentRows=current.filter(r=>String(r.DT_AGENDA).startsWith(ym));
- if(!currentRows.length||!previousRows.length)return null;
- return aggQ(currentRows)[metric]-aggQ(previousRows)[metric];
+ // Dimensoes selecionadas no iframe, ignorando o filtro temporal para obter M-1.
+ const dimensionKeys=Array.isArray(window.filters)?window.filters:[];
+ const dimensions=dimensionKeys.map(entry=>{
+  const key=Array.isArray(entry)?entry[0]:null;
+  const el=key?document.getElementById('f_'+key):null;
+  return el?{key,values:[...el.selectedOptions].map(o=>String(o.value))}:null;
+ }).filter(x=>x&&x.values.length);
+ const prior=state.q.filter(r=>String(r.DT_AGENDA||'').startsWith(previous)&&dimensions.every(d=>d.values.includes(String(r[d.key]??''))));
+ const now=current.filter(r=>String(r.DT_AGENDA).startsWith(month));
+ if(!now.length||!prior.length)return null;
+ const a=aggQ(now)[metric],b=aggQ(prior)[metric];
+ return Number.isFinite(a)&&Number.isFinite(b)?a-b:null;
 }
-
 const _renderA=renderA;renderA=function(){const a=aggQ(state.fq);$('kpiA').innerHTML=kpiCard('Atualização',latestDate(),null,0,false,`${num(state.fq.length)} linhas`)+kpiCard('Registradas',num(a.reg),null,0,false,`Elegíveis: ${num(a.ade)}`)+detailedKpi('Tratadas',pct(a.it),a.it,metas.aat,false,state.fq,'DT_AGENDA',aggQ,'it',`Volume: ${num(a.trat)}`)+detailedKpi('Revertidas',pct(a.ir),a.ir,metas.arev,false,state.fq,'DT_AGENDA',aggQ,'ir',`Volume: ${num(a.rev)}`)+detailedKpi('% Cadastro',pct(a.ia),a.ia,metas.aader,false,state.fq,'DT_AGENDA',aggQ,'ia',`Não cadastradas: ${num(a.ntrat)}`);document.querySelectorAll('#kpiA .kpi').forEach(card=>{
-  const name=card.querySelector('.name')?.textContent||'';
-  const metric=name.includes('Tratadas')?'it':name.includes('Revertidas')?'ir':name.includes('Cadastro')?'ia':null;
-  const detail=card.querySelector('.kpi-detail');if(!detail)return;
-  detail.innerHTML=detail.innerHTML.replace(/<br>\s*<b>S-1:<\/b>\s*[^<]*/i,'');
-  if(metric){const delta=antiMonthDelta(metric);detail.innerHTML=detail.innerHTML.replace(/(<b>M-1:<\/b>\s*)[^<]*/i,(_,prefix)=>prefix+formatPP(delta));}
- });renderACharts();renderTableA();$('insightsA').innerHTML=insight(`<b>Tratamento</b><br>${pct(a.it)} das ${num(a.reg)} registradas foram tratadas.`,a.it>=metas.aat?'':'danger')+insight(`<b>Reversão</b><br>${num(a.rev)} reversões, equivalentes a ${pct(a.ir)} das registradas.`,a.ir>=metas.arev?'':'warn')+insight(`<b>Aderência filtrada</b><br>${pct(a.ia)} calculada somente nas linhas em que AQ_ADE > 0. Backlog: ${num(a.ntrat)}.`,'warn')}
+ const name=card.querySelector('.name')?.textContent||'';
+ const metric=name.includes('Tratadas')?'it':name.includes('Revertidas')?'ir':name.includes('Cadastro')?'ia':null;
+ const detail=card.querySelector('.kpi-detail');
+ if(!detail||!metric)return;
+ const delta=antiMonthDelta(metric);
+ const html=detail.innerHTML;
+ // Mantem Gap, D-1 e Volume; remove somente a linha S-1.
+ detail.innerHTML=html.replace(/<br>\s*<b>S-1:<\/b>[^<]*/i,'').replace(/(<b>M-1:<\/b>\s*)[^<]*/i,(_,prefix)=>prefix+formatPP(delta));
+});renderACharts();renderTableA();$('insightsA').innerHTML=insight(`<b>Tratamento</b><br>${pct(a.it)} das ${num(a.reg)} registradas foram tratadas.`,a.it>=metas.aat?'':'danger')+insight(`<b>Reversão</b><br>${num(a.rev)} reversões, equivalentes a ${pct(a.ir)} das registradas.`,a.ir>=metas.arev?'':'warn')+insight(`<b>% Cadastro filtrado</b><br>${pct(a.ia)} calculada somente nas linhas em que AQ_ADE > 0. Backlog: ${num(a.ntrat)}.`,'warn')}
 const _renderC=renderC;renderC=function(){const r=nRows(),a=aggN(r);$('kpiC').innerHTML=kpiCard('Atualização',latestDate(),null,0,false,`${num(r.length)} linhas`)+detailedKpi('Venda Bruta',pct(a.gross),a.gross,metas.gross,false,r,'DT',aggN,'gross',`Volume VB: ${num(a.vb)}`)+detailedKpi('Venda Líquida',pct(a.net),a.net,metas.net,false,r,'DT',aggN,'net',`Volume VL: ${num(a.vl)}`)+detailedKpi('Desistência',pct(a.ides),a.ides,metas.des,true,r,'DT',aggN,'ides',`Volume: ${num(a.des)}`)+detailedKpi('Instalação 3 Dias',pct(a.i3),a.i3,metas.ins3,false,r,'DT',aggN,'i3',`Instalações: ${num(a.ins)} • 3D: ${num(a.ins3)}`);renderCChart();renderTableC();const bad=grouped(r,'NM_EQUIPE_VENDA',aggN).filter(x=>x.a.vb).sort((x,y)=>x.a.gross-y.a.gross)[0];$('insightsC').innerHTML=insight(`<b>Conversão bruta</b><br>${pct(a.gross)} com ${num(a.ins)} instalações para ${num(a.vb)} vendas.`,a.gross>=metas.gross?'':'danger')+insight(`<b>Desistência</b><br>${pct(a.ides)} ou ${num(a.des)} vendas.`,a.ides<=metas.des?'':'warn')+insight(`<b>Parceira com menor conversão</b><br>${esc(bad?.k||'Sem dados')} em ${pct(bad?.a.gross||0)}.`,'warn')}
 function channelOffenders(rows){return grouped(rows,'NM_CANAL_VENDA_GRUPO',aggQ).sort((a,b)=>b.a.qb-a.a.qb).slice(0,5)}
 const _renderQChart=renderQChart;renderQChart=function(){const g=group(state.fq,'DT_AGENDA',state.gran.q,aggQ),labels=g.map(x=>x[0]),q=g.map(x=>x[1].iq),ad=g.map(x=>x[1].iad),groups=new Map();state.fq.forEach(r=>{const k=period(r.DT_AGENDA,state.gran.q);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)});chart('chartQ',{type:'bar',data:{labels,datasets:[{label:'% Quebra',data:q,backgroundColor:q.map(v=>v<=metas.qb?'#159957':'#d7352a'),borderRadius:5,datalabels:{display:true,anchor:'end',align:'end',formatter:pct,color:'#67727e'}},{type:'line',label:'ADE Checklist',data:ad,borderColor:'#0097A9',pointBackgroundColor:ad.map(v=>v>=metas.ade?'#159957':'#d7352a'),pointRadius:4,tension:.25},{type:'line',label:'Meta Quebra',data:labels.map(()=>metas.qb),borderColor:'#F5842B',borderDash:[5,5],pointRadius:0}]},options:{...baseOpts,plugins:{...baseOpts.plugins,tooltip:{backgroundColor:document.body.classList.contains('dark')?'#f8fafc':'#202124',titleColor:document.body.classList.contains('dark')?'#111':'#fff',bodyColor:document.body.classList.contains('dark')?'#111':'#fff',callbacks:{title:i=>`Período: ${i[0].label}`,label:i=>i.dataset.label.includes('Meta')?`Meta: ${pct(i.raw)}`:`${i.dataset.label}: ${pct(i.raw)}`,afterBody:i=>{const k=i[0].label,ix=labels.indexOf(k),prev=ix>0?g[ix-1][1]:null,a=g[ix][1],lines=[`Comparação anterior Quebra: ${formatPP(prev?a.iq-prev.iq:null)}`,`Comparação anterior ADE: ${formatPP(prev?a.iad-prev.iad:null)}`,`Quebras: ${num(a.qb)}`,`Rota: ${num(a.rt)}`,'','Grupos canais ofensores:'];channelOffenders(groups.get(k)||[]).forEach(x=>lines.push(`${x.k}: Quebra ${pct(x.a.iq)} • ADE ${pct(x.a.iad)}`));return lines}}}},scales:{...baseOpts.scales,y:{...baseOpts.scales.y,ticks:{callback:v=>pct(v)},suggestedMax:Math.max(.3,...q,...ad)*1.15}}},plugins:[ChartDataLabels]})}
@@ -784,7 +793,7 @@ showDetail=function(rows,key,item,type){
     datasets=[
       {type:'line',label:'% Tratadas',data:g.map(x=>x[1].it),borderColor:'#0097A9',backgroundColor:'#0097A9',borderWidth:3,pointRadius:4,pointBackgroundColor:'#0097A9',tension:.25,datalabels:{display:false}},
       {type:'line',label:'% Revertidas',data:g.map(x=>x[1].ir),borderColor:'#DA291C',backgroundColor:'#DA291C',borderWidth:3,pointRadius:4,pointBackgroundColor:'#DA291C',tension:.25,datalabels:{display:false}},
-      {type:'line',label:'% Cadastro',data:g.map(x=>x[1].ia),borderColor:'#F5842B',backgroundColor:'#F5842B',borderWidth:3,pointRadius:4,pointBackgroundColor:'#F5842B',tension:.25,datalabels:{display:false}}
+      {type:'line',label:'% Aderencia',data:g.map(x=>x[1].ia),borderColor:'#F5842B',backgroundColor:'#F5842B',borderWidth:3,pointRadius:4,pointBackgroundColor:'#F5842B',tension:.25,datalabels:{display:false}}
     ];
     scales={x:baseOpts.scales.x,y:{beginAtZero:true,ticks:{callback:pct}}};
     tooltip={backgroundColor:'#202124',titleColor:'#fff',bodyColor:'#fff',padding:11,callbacks:{
