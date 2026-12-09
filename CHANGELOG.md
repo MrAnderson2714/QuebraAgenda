@@ -161,3 +161,10 @@
 - Os demais filtros não redefinem o intervalo temporal.
 - Removida a segunda sincronização de datas no iframe durante apply, evitando divergência de estado entre index e módulos.
 - Cálculos, indicadores, M-1, gráficos e demais filtros preservados. Testes automatizados executados; homologação visual pendente.
+
+## 2.2.17 RC1 (09/12/2026) - Menu de filtros recolhível
+- Adicionado botão central de alternância [<]/[>] entre menu de filtros expandido (270px) e recolhido (0px).
+- Iframes e conteúdo principal ocupam automaticamente toda a largura liberada, sem recarregar os módulos ou alterar seleções.
+- Disparado resize nos iframes após a transição para permitir ajuste de gráficos.
+- Rodapé acompanha a nova largura. Sem alterações nas fórmulas e nas regras dos filtros.
+- Testes automatizados executados; verificação visual no navegador ainda pendente.

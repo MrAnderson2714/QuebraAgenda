@@ -98,3 +98,22 @@ $('png').onclick=()=>frames[active].contentWindow.postMessage({...snapshot(),act
 $('dismissStatus').onclick=()=>{$('loadStatus').style.display='none';$('dismissStatus').style.display='none';};
 show('quebra');
 window.addEventListener('error',e=>{const status=$('loadStatusText');if(status)status.textContent='Falha na interface: '+e.message;});
+
+// Toggle exclusivamente visual: preserva estado, instancias e filtros de todos os iframes.
+(function(){
+ const layout=document.getElementById('dashboard'),toggle=document.getElementById('sidebarToggle');
+ if(!layout||!toggle)return;
+ function notifyResize(){
+  window.dispatchEvent(new Event('resize'));
+  for(const iframe of layout.querySelectorAll('iframe')){
+   try{iframe.contentWindow.dispatchEvent(new Event('resize'));}catch(_){}
+  }
+ }
+ toggle.addEventListener('click',()=>{
+  const collapsed=layout.classList.toggle('sidebar-collapsed');
+  toggle.textContent=collapsed?'›':'‹';
+  toggle.setAttribute('aria-expanded',String(!collapsed));
+  toggle.setAttribute('aria-label',collapsed?'Expandir menu de filtros':'Contrair menu de filtros');
+  notifyResize();setTimeout(notifyResize,260);
+ });
+})();

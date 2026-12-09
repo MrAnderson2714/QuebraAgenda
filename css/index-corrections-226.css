@@ -11,3 +11,16 @@
 .layout aside .multi-dropdown .multi-panel>input{font:400 12px/1.4 Inter,'Segoe UI',Arial,sans-serif!important}
 .layout main.content>.iframe-bottom{position:fixed!important;left:270px!important;right:0!important;bottom:0!important;z-index:19!important;width:auto!important;min-height:24px!important;padding:5px 12px!important;margin:0!important;background:var(--card)!important;color:var(--muted,var(--text))!important;border-top:1px solid var(--border)!important;font:400 11px/1.3 Inter,'Segoe UI',Arial,sans-serif!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 @media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.layout>aside,.layout>main.content{grid-column:1}.layout main.content>.iframe-bottom{left:0!important}}
+
+/* 2.2.17: recolhimento do menu sem recarregar iframes. */
+#dashboard.layout{--sidebar-width:270px;grid-template-columns:var(--sidebar-width) minmax(0,1fr)!important;position:relative;transition:grid-template-columns .22s ease}
+#dashboard.layout.sidebar-collapsed{--sidebar-width:0px}
+#dashboard.layout>aside{grid-column:1;min-width:0;width:100%;overflow-y:auto;overflow-x:hidden;transition:opacity .15s ease}
+#dashboard.layout.sidebar-collapsed>aside{visibility:hidden;opacity:0;pointer-events:none}
+#dashboard.layout>main.content{grid-column:2;min-width:0;width:100%;overflow:hidden}
+#dashboard.layout .sidebar-toggle{position:absolute;top:50%;left:var(--sidebar-width);transform:translate(-50%,-50%);z-index:45;width:24px;height:58px;border:1px solid var(--border,#bfc7d2);border-radius:0 9px 9px 0;background:var(--card,#fff);color:var(--text,#222);font-size:24px;line-height:1;cursor:pointer;box-shadow:0 1px 5px #0002;transition:left .22s ease}
+#dashboard.layout.sidebar-collapsed .sidebar-toggle{transform:translate(0,-50%)}
+#dashboard.layout .sidebar-toggle:focus-visible{outline:3px solid #287cc4;outline-offset:2px}
+#dashboard.layout main.content>.iframe-bottom{left:var(--sidebar-width)!important;transition:left .22s ease}
+@media(max-width:800px){#dashboard.layout{grid-template-columns:var(--sidebar-width) minmax(0,1fr)!important}#dashboard.layout.sidebar-collapsed{--sidebar-width:0px}#dashboard.layout>aside{grid-column:1!important}#dashboard.layout>main.content{grid-column:2!important}#dashboard.layout main.content>.iframe-bottom{left:var(--sidebar-width)!important}}
+@media(prefers-reduced-motion:reduce){#dashboard.layout,#dashboard.layout .sidebar-toggle{transition:none!important}}
