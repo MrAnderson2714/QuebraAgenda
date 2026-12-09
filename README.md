@@ -269,3 +269,10 @@ Rodape centralizado na index; selecao de linhas do Analitico sincronizada com os
 - Disparado resize nos iframes após a transição para permitir ajuste de gráficos.
 - Rodapé acompanha a nova largura. Sem alterações nas fórmulas e nas regras dos filtros.
 - Testes automatizados executados; verificação visual no navegador ainda pendente.
+
+## 2.2.18 RC1 (09/12/2026) - Correção de layout do menu lateral
+- Corrigida a posição do botão recolher/expandir: fixado próximo ao topo da página, na divisória lateral, sempre visível sem rolagem.
+- Corrigida a sobreposição do cabeçalho das guias sobre os KPIs: navegação deixa de ser sticky na index e mantém espaçamento próprio.
+- Iframes preservam largura disponível, sem transbordar o conteúdo principal.
+- Preservados estado dos filtros, dados, fórmulas e comunicação entre módulos.
+- Testes automatizados executados; verificação visual real em navegador pendente.

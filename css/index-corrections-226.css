@@ -24,3 +24,12 @@
 #dashboard.layout main.content>.iframe-bottom{left:var(--sidebar-width)!important;transition:left .22s ease}
 @media(max-width:800px){#dashboard.layout{grid-template-columns:var(--sidebar-width) minmax(0,1fr)!important}#dashboard.layout.sidebar-collapsed{--sidebar-width:0px}#dashboard.layout>aside{grid-column:1!important}#dashboard.layout>main.content{grid-column:2!important}#dashboard.layout main.content>.iframe-bottom{left:var(--sidebar-width)!important}}
 @media(prefers-reduced-motion:reduce){#dashboard.layout,#dashboard.layout .sidebar-toggle{transition:none!important}}
+
+/* 2.2.18: controle sempre visivel junto ao topo e navegacao sem sobreposicao. */
+#dashboard.layout .sidebar-toggle{position:fixed!important;top:calc(76px + 56px)!important;left:var(--sidebar-width)!important;transform:translate(-50%,-50%)!important;z-index:110!important;width:28px!important;height:52px!important;display:flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;border-radius:8px!important;box-shadow:0 2px 8px #0003!important}
+#dashboard.layout.sidebar-collapsed .sidebar-toggle{transform:translate(0,-50%)!important}
+#dashboard.layout>main.content{overflow:visible!important;min-width:0!important}
+#dashboard.layout>main.content>nav.tabs{position:relative!important;top:auto!important;z-index:3!important;display:flex!important;align-items:center!important;min-height:54px!important;margin:0 0 14px!important;clear:both!important}
+#dashboard.layout>main.content>.dashboard-iframe{display:block;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#dashboard.layout>main.content>.dashboard-iframe:not(.active){display:none!important}
+@media(max-width:800px){#dashboard.layout .sidebar-toggle{top:calc(76px + 56px)!important}}
