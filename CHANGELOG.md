@@ -154,3 +154,10 @@
 - A comparação consulta a base histórica original, preservando filtros dimensionais e ignorando o filtro temporal para ambos os meses; resultados expressos em p.p.
 - Se faltar um dos meses no recorte, exibe indisponível. Nenhuma fórmula original foi modificada.
 - Testes automatizados executados; homologação visual pendente.
+
+## 2.2.16 RC1 (09/12/2026) - Isolamento do filtro Ano/Mês
+- Ano/Mês não participa de Limpar filtros globais nem aparece como chip no cabeçalho dos iframes.
+- Ao alterar Ano/Mês, a index sincroniza imediatamente as datas inicial/final com o intervalo dos meses escolhidos, antes de transmitir filtros aos módulos.
+- Os demais filtros não redefinem o intervalo temporal.
+- Removida a segunda sincronização de datas no iframe durante apply, evitando divergência de estado entre index e módulos.
+- Cálculos, indicadores, M-1, gráficos e demais filtros preservados. Testes automatizados executados; homologação visual pendente.

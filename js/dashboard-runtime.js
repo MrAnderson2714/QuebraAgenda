@@ -702,7 +702,7 @@ apply=function(){
   const signature=requestedSelectedMonths().join('|');
   if(signature!==requestedMonthSignature){
     requestedMonthSignature=signature;
-    requestedSyncDependentDateRanges(true);
+    // Index envia datas coerentes com Ano/Mes; nao alterar novamente no iframe.
   }
   requestedApplyBase();
 };
