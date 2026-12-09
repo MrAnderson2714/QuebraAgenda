@@ -276,3 +276,10 @@ Rodape centralizado na index; selecao de linhas do Analitico sincronizada com os
 - Iframes preservam largura disponível, sem transbordar o conteúdo principal.
 - Preservados estado dos filtros, dados, fórmulas e comunicação entre módulos.
 - Testes automatizados executados; verificação visual real em navegador pendente.
+
+## 2.2.19 RC1 (09/12/2026) - Navegação fixa e controle lateral centralizado
+- Navegação dos quatro iframes volta a ser sticky abaixo do cabeçalho principal (76px), mantendo seu espaço no fluxo da página.
+- Barra de status permanece acima da navegação; ao fechar, a navegação sobe naturalmente, sem área vazia.
+- Botão de recolher/expandir fixado em 50vh, junto à borda da lateral, independente da rolagem.
+- Preservados pré-carregamento, filtros, indicadores, fórmulas e comunicação com os módulos.
+- Testes automatizados executados; homologação visual em navegador real pendente.

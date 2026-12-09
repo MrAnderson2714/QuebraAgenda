@@ -33,3 +33,24 @@
 #dashboard.layout>main.content>.dashboard-iframe{display:block;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
 #dashboard.layout>main.content>.dashboard-iframe:not(.active){display:none!important}
 @media(max-width:800px){#dashboard.layout .sidebar-toggle{top:calc(76px + 56px)!important}}
+
+/* 2.2.19: tabs stay directly under header/status in normal flow, then stick under top header. */
+#dashboard.layout>main.content{overflow:visible!important;min-width:0!important}
+#dashboard.layout>main.content>nav.tabs{
+ position:sticky!important;top:76px!important;z-index:35!important;
+ margin:0 0 14px!important;min-height:54px!important;
+ display:flex!important;align-items:center!important;
+ background:var(--card,#fff)!important;border:1px solid var(--border,#d9dee5)!important;
+ box-shadow:0 2px 6px #00000012!important;
+}
+/* Loading status remains in document flow above tabs; dismissing it closes the gap. */
+#dashboard.layout>main.content>#loadStatus{position:relative!important;margin:0 0 8px!important}
+#dashboard.layout>main.content>#loadStatus[style*="display: none"]{margin:0!important}
+#dashboard.layout>main.content>#dismissStatus{position:absolute;right:18px;top:22px;z-index:36}
+/* The control follows the viewport midpoint, not dashboard content height. */
+#dashboard.layout .sidebar-toggle{
+ position:fixed!important;top:50vh!important;left:var(--sidebar-width)!important;
+ transform:translate(-50%,-50%)!important;z-index:120!important;
+}
+#dashboard.layout.sidebar-collapsed .sidebar-toggle{transform:translate(0,-50%)!important}
+@media(max-width:800px){#dashboard.layout .sidebar-toggle{top:50vh!important}}
