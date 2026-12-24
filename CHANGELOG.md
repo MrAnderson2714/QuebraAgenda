@@ -1,3 +1,6 @@
+## [2.2.21 RC1] - 2026-12-24
+- Ajustada a apresentação dos quatro gráficos de Antiquebra: legendas inferiores, sem rótulos de valor e tooltip consolidado com meta e ofensor.
+
 ## [2.2.20 RC1] - 2026-12-24
 - Corrigida fórmula de conversão líquida no cálculo e no glossário.
 - Legendas inferiores e tooltip consolidado nos quatro gráficos de Antiquebra.

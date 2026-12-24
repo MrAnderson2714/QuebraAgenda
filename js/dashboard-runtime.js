@@ -49,7 +49,27 @@ function renderPareto(){const key=$('paretoType').value, m=new Map();state.fq.fi
 function insight(text,type=''){return `<div class="insight ${type}">${text}</div>`}function worst(rows,key,metric){return grouped(rows,key,aggQ).filter(x=>x.a.rt).sort((a,b)=>metric(b.a)-metric(a.a))[0]}
 function renderInsightsQ(a){const city=worst(state.fq,'DSC_MUNICIPIO_BI',x=>x.iq),team=worst(state.fq,'NM_EQUIPE_VENDA',x=>x.iq),login=worst(state.fq,'CD_LOGIN_VENDEDOR',x=>x.iq);$('insightsQ').innerHTML=insight(`<b>Quebra geral</b><br>${pct(a.iq)} sobre ${num(a.rt)} rotas. ${a.iq<=metas.qb?'Indicador dentro da meta.':'Priorizar recuperação de '+num(Math.max(0,Math.ceil(a.qb-metas.qb*a.rt)))+' quebras.'}`,a.iq<=metas.qb?'':'danger')+insight(`<b>Cidade crítica</b><br>${esc(city?.k||'Sem dados')} com ${pct(city?.a.iq||0)} de quebra.`,'warn')+insight(`<b>Parceira e login ofensores</b><br>${esc(team?.k||'Sem dados')} • ${esc(login?.k||'Sem dados')}. Validar causas e aderência ao checklist.`,'warn')}
 function renderA(){const a=aggQ(state.fq);$('kpiA').innerHTML=kpiCard('Atualização',latestDate(),null,0,false,`${num(state.fq.length)} linhas`)+kpiCard('Registradas',num(a.reg),a.ia,metas.aader,false,`Elegíveis: ${num(a.ade)}`)+kpiCard('Tratadas',num(a.trat),a.it,metas.aat,false,`Gap: ${pct(a.it-metas.aat)}`)+kpiCard('Revertidas',num(a.rev),a.ir,metas.arev,false,`Gap: ${pct(a.ir-metas.arev)}`)+kpiCard('% Cadastro',pct(a.ia),a.ia,metas.aader,false,`Não cadastradas: ${num(a.ntrat)}`);renderACharts();renderTableA();$('insightsA').innerHTML=insight(`<b>Tratamento</b><br>${pct(a.it)} das ${num(a.reg)} registradas foram tratadas.`,a.it>=metas.aat?'':'danger')+insight(`<b>Reversão</b><br>${num(a.rev)} reversões, equivalentes a ${pct(a.ir)} das registradas.`,a.ir>=metas.arev?'':'warn')+insight(`<b>Backlog</b><br>${num(a.ntrat)} registros não cadastrados. Priorize equipes com maior volume e menor taxa de tratamento.`,'warn')}
-function lineChart(id,title,g,key,meta){const vals=g.map(x=>x[1][key]);chart(id,{type:'line',data:{labels:g.map(x=>x[0]),datasets:[{label:title,data:vals,borderColor:'#0097A9',backgroundColor:'#0097A922',fill:true,tension:.25,pointRadius:4,pointBackgroundColor:vals.map(v=>v>=meta?'#159957':'#d7352a'),datalabels:{display:true,formatter:pct,align:'top',color:'#67727e'}},{label:'Meta',data:g.map(()=>meta),borderColor:'#F5842B',borderDash:[5,5],pointRadius:0}]},options:{...baseOpts,plugins:{...baseOpts.plugins,title:{display:true,text:title,color:'#67727e'},legend:{...baseOpts.plugins.legend,position:'bottom'},tooltip:{displayColors:false,filter:item=>item.datasetIndex===0,callbacks:{title:items=>`${granularityName(state.gran.a)}: ${items[0]?.label||''}`,label:ctx=>`Indicador: ${pct(ctx.parsed.y)}`,afterLabel:ctx=>{const a=g[ctx.dataIndex]?.[1]||{};const volumes=key==='it'?[a.trat,a.reg]:key==='ir'?[a.rev,a.reg]:[a.reg,a.ade];const total=Number(volumes[1])||0,registrado=Number(volumes[0])||0;return [`Volume total: ${num(total)}`,`Volume registrado: ${num(registrado)}`,`Ofensor: ${num(Math.max(0,total-registrado))}`]}}}},scales:{...baseOpts.scales,y:{ticks:{callback:v=>pct(v)},suggestedMin:0}}},plugins:[ChartDataLabels]})}
+function lineChart(id,title,g,key,meta){
+ const vals=g.map(x=>x[1][key]);
+ chart(id,{type:'line',data:{labels:g.map(x=>x[0]),datasets:[
+  {label:title,data:vals,borderColor:'#0097A9',backgroundColor:'#0097A922',fill:true,tension:.25,pointRadius:4,pointBackgroundColor:vals.map(v=>v>=meta?'#159957':'#d7352a'),datalabels:{display:false}},
+  {label:'Meta',data:g.map(()=>meta),borderColor:'#F5842B',borderDash:[5,5],pointRadius:0,datalabels:{display:false}}
+ ]},options:{...baseOpts,plugins:{...baseOpts.plugins,
+  datalabels:{display:false},
+  title:{display:true,text:title,color:'#67727e'},
+  legend:{...baseOpts.plugins.legend,position:'bottom',align:'center'},
+  tooltip:{displayColors:false,filter:item=>item.datasetIndex===0,callbacks:{
+   title:items=>`Dia: ${items[0]?.label||''}`,
+   label:ctx=>`Indicador: ${pct(ctx.parsed.y)}`,
+   afterLabel:ctx=>{
+    const a=g[ctx.dataIndex]?.[1]||{};
+    const realizado=key==='it'?Number(a.trat)||0:key==='ir'?Number(a.rev)||0:Number(a.reg)||0;
+    const total=key==='it'||key==='ir'?Number(a.reg)||0:Number(a.ade)||0;
+    return [`Meta: ${pct(meta)}`,`Volume total: ${num(total)}`,`Ofensor: ${num(Math.max(0,total-realizado))}`];
+   }
+  }}
+ },scales:{...baseOpts.scales,y:{ticks:{callback:v=>pct(v)},suggestedMin:0}}},plugins:[ChartDataLabels]});
+}
 function renderACharts(){const g=group(state.fq,'DT_AGENDA',state.gran.a,aggQ);lineChart('a1','Registradas / Elegíveis',g,'ia',metas.aader);lineChart('a2','Tratadas',g,'it',metas.aat);lineChart('a3','Revertidas',g,'ir',metas.arev);lineChart('a4','% Cadastro',g,'ia',metas.aader)}
 function renderTableA(){let d=grouped(state.fq,state.hierA,aggQ),s=$('searchA').value.toLowerCase();if(s)d=d.filter(x=>String(x.k).toLowerCase().includes(s));d.sort((x,y)=>y.a.ntrat-x.a.ntrat);table($('tableA'),['Hierarquia','Rota','% Quebra','Quebra','AQ Registrada','% Tratada','AQ Tratada','% Revertida','AQ Revertida','% Cadastro','Não Cadastrada'],d.slice(0,500).map(x=>`<tr><td>${esc(x.k)}</td><td>${num(x.a.rt)}</td><td>${pct(x.a.iq)}</td><td>${num(x.a.qb)}</td><td>${num(x.a.reg)}</td><td><span class="pill ${x.a.it>=metas.aat?'good':'bad'}">${pct(x.a.it)}</span></td><td>${num(x.a.trat)}</td><td><span class="pill ${x.a.ir>=metas.arev?'good':'bad'}">${pct(x.a.ir)}</span></td><td>${num(x.a.rev)}</td><td><span class="pill ${x.a.ia>=metas.aader?'good':'bad'}">${pct(x.a.ia)}</span></td><td>${num(x.a.ntrat)}</td></tr>`))}
 function nRows(){const el=$('lineBusiness'),lb=el?el.value:'';return lb?state.fn.filter(x=>x.NM_LINHA_NEGOCIO===lb):state.fn}

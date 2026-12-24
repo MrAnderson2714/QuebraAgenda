@@ -1,3 +1,6 @@
+## Versão 2.2.21 RC1
+- Antiquebra: legendas abaixo do eixo X, rótulos de pontos removidos e tooltip com Dia, Indicador, Meta, Volume total e Ofensor.
+
 ## Versão 2.2.20 RC1
 - Conversão líquida: SUM(INS) / (SUM(VB) - SUM(DES)).
 - Antiquebra: legendas abaixo dos gráficos e tooltips sem duplicação, com volumes e ofensores.
