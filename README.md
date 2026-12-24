@@ -1,3 +1,7 @@
+## Versão 2.2.20 RC1
+- Conversão líquida: SUM(INS) / (SUM(VB) - SUM(DES)).
+- Antiquebra: legendas abaixo dos gráficos e tooltips sem duplicação, com volumes e ofensores.
+
 # Dashboard Novos Domicílios Claro
 
 Dashboard executivo e operacional para acompanhamento de **Quebra**, **Antiquebra** e **Conversão**, desenvolvido em HTML responsivo e interativo para publicação no GitHub Pages.

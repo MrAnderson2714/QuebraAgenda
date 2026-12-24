@@ -1,3 +1,7 @@
+## [2.2.20 RC1] - 2026-12-24
+- Corrigida fórmula de conversão líquida no cálculo e no glossário.
+- Legendas inferiores e tooltip consolidado nos quatro gráficos de Antiquebra.
+
 # CHANGELOG
 
 ## Modularização inicial (2026-12-07)
