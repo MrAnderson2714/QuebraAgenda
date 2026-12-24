@@ -7,8 +7,8 @@
   },
   "antiquebra": {
     "tratamento": 0.80,
-    "reversao": 0.20,
-    "aderenciaElegivel": 0.95
+    "reversao": 0.30,
+    "aderenciaElegivel": 0.98
   },
   "conversao": {
     "conversaoBruta": 0.80,
