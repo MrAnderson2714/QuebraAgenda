@@ -1,3 +1,7 @@
+## 2.2.22 RC1
+- Corrigido o caminho efetivo de renderização dos quatro gráficos Antiquebra com configuração isolada e versão de cache renovada.
+- Legendas abaixo do eixo X, sem rótulos; tooltip único com Dia, Indicador, Meta, Volume total e Ofensor.
+
 ## Versão 2.2.21 RC1
 - Antiquebra: legendas abaixo do eixo X, rótulos de pontos removidos e tooltip com Dia, Indicador, Meta, Volume total e Ofensor.
 

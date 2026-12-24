@@ -1,3 +1,7 @@
+## 2.2.22 RC1 - 2026-12-24
+- Correção de aplicação dos ajustes de Antiquebra com script específico e cache busting.
+- Rótulos ocultos, legenda inferior e tooltip de cinco campos.
+
 ## [2.2.21 RC1] - 2026-12-24
 - Ajustada a apresentação dos quatro gráficos de Antiquebra: legendas inferiores, sem rótulos de valor e tooltip consolidado com meta e ofensor.
 
